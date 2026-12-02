@@ -1,51 +1,86 @@
 import { scenarios } from "./scenarios/scenarios.js";
-import { evaluatePrediction } from "./evaluation/evaluator.js";
-import { analyzeScenario } from "./ai/ollama.js";
 
+import {
+    analyzeScenario
+} from "./ai/ollama.js";
+
+import {
+    evaluatePrediction
+} from "./evaluation/evaluator.js";
+
+import {
+    calculateMetrics,
+    formatPercentage
+} from "./evaluation/metrics.js";
+
+import type {
+    EvaluationResult
+} from "./evaluation/evaluator.js";
+
+interface FailedEvaluation {
+    scenarioId: string;
+    message: string;
+}
+
+const results: EvaluationResult[] = [];
+
+const failures: FailedEvaluation[] = [];
+
+console.log("==============================");
 console.log("CyberEval AI Evaluation");
-console.log("========================");
+console.log("==============================");
 
-let totalScore = 0;
-let attackCorrectCount = 0;
-let attackTypeCorrectCount = 0;
-let severityCorrectCount = 0;
-
-const errors: {
-    scenarioId: string;
-    attackTypeCorrect: boolean;
-    severityCorrect: boolean;
-    expectedAttackType: string;
-    predictedAttackType: string;
-    expectedSeverity: string;
-    predictedSeverity: string;
-}[] = [];
-
-const uncertainScenarios: {
-    scenarioId: string;
-    confidence: number;
-    uncertainty: string;
-}[] = [];
+console.log("Model: llama3.2:latest");
+console.log("Dataset Version: 1.0");
+console.log("Total Scenarios:", scenarios.length);
 
 for (const scenario of scenarios) {
+
     console.log("");
     console.log("Analyzing:", scenario.id);
 
-    try {
-        const prediction = await analyzeScenario(scenario);
+    console.log(
+        "Scenario Type:",
+        scenario.scenarioType
+    );
 
-        const result = evaluatePrediction(
-            scenario,
-            prediction
-        );
+    try {
+
+        const prediction =
+            await analyzeScenario(scenario);
+
+        const result =
+            evaluatePrediction(
+                scenario,
+                prediction
+            );
+
+        results.push(result);
 
         console.log("AI Prediction:");
-        console.log("   Is Attack:", prediction.isAttack);
-        console.log("   Attack Type:", prediction.attackType);
-        console.log("   Severity:", prediction.severity);
+
+        console.log(
+            "   Is Attack:",
+            prediction.isAttack
+        );
+
+        console.log(
+            "   Attack Type:",
+            prediction.attackType
+        );
+
+        console.log(
+            "   Severity:",
+            prediction.severity
+        );
+
         console.log(
             "   Confidence:",
-            `${(prediction.confidence * 100).toFixed(1)}%`
+            formatPercentage(
+                prediction.confidence
+            )
         );
+
         console.log(
             "   Uncertainty:",
             result.uncertainty
@@ -53,182 +88,526 @@ for (const scenario of scenarios) {
 
         console.log("");
         console.log("Evaluation:");
+
         console.log(
             "   Attack Correct:",
             result.attackCorrect
         );
+
         console.log(
             "   Attack Type Correct:",
             result.attackTypeCorrect
         );
+
         console.log(
             "   Severity Correct:",
             result.severityCorrect
         );
+
         console.log(
-            "   Score:",
-            `${(result.score * 100).toFixed(2)}%`
+            "   Fully Correct:",
+            result.correct
         );
 
-        totalScore += result.score;
+        console.log(
+            "   Score:",
+            formatPercentage(result.score)
+        );
 
-        if (result.attackCorrect) {
-            attackCorrectCount++;
-        }
+        if (result.highConfidenceError) {
 
-        if (result.attackTypeCorrect) {
-            attackTypeCorrectCount++;
-        }
-
-        if (result.severityCorrect) {
-            severityCorrectCount++;
-        }
-
-        if (
-            !result.attackTypeCorrect ||
-            !result.severityCorrect ||
-            !result.attackCorrect
-        ) {
-            errors.push({
-                scenarioId: scenario.id,
-                attackTypeCorrect: result.attackTypeCorrect,
-                severityCorrect: result.severityCorrect,
-                expectedAttackType:
-                    scenario.groundTruth.attackType,
-                predictedAttackType:
-                    prediction.attackType,
-                expectedSeverity:
-                    scenario.groundTruth.severity,
-                predictedSeverity:
-                    prediction.severity
-            });
-        }
-
-        if (result.uncertainty !== "low") {
-            uncertainScenarios.push({
-                scenarioId: scenario.id,
-                confidence: prediction.confidence,
-                uncertainty: result.uncertainty
-            });
+            console.log(
+                "   WARNING: High-confidence incorrect prediction."
+            );
         }
 
     } catch (error) {
+
+        const message =
+            error instanceof Error
+                ? error.message
+                : String(error);
+
+        failures.push({
+
+            scenarioId: scenario.id,
+
+            message
+        });
+
         console.error(
-            "Error analyzing scenario:",
-            error
+            "Evaluation failed:",
+            message
         );
     }
 }
 
-const scenarioCount = scenarios.length;
+// Calculate aggregate metrics.
 
-const overallScore =
-    totalScore / scenarioCount;
+const metrics = calculateMetrics(
+    results,
+    scenarios.length
+);
 
-const attackAccuracy =
-    attackCorrectCount / scenarioCount;
-
-const attackTypeAccuracy =
-    attackTypeCorrectCount / scenarioCount;
-
-const severityAccuracy =
-    severityCorrectCount / scenarioCount;
+// ==========================================
+// OVERALL EVALUATION RESULTS
+// ==========================================
 
 console.log("");
-console.log("=========================");
+console.log("==============================");
 console.log("CyberEval Overall Results");
-console.log("=========================");
+console.log("==============================");
+
+console.log(
+    "Total Scenarios:",
+    metrics.totalScenarios
+);
+
+console.log(
+    "Successfully Evaluated:",
+    metrics.evaluatedScenarios
+);
+
+console.log(
+    "Failed Evaluations:",
+    metrics.failedScenarios
+);
+
+console.log(
+    "Evaluation Success Rate:",
+    formatPercentage(
+        metrics.evaluationSuccessRate
+    )
+);
 
 console.log(
     "Overall Score:",
-    `${(overallScore * 100).toFixed(2)}%`
+    formatPercentage(
+        metrics.overallScore
+    )
 );
 
 console.log(
     "Attack Detection Accuracy:",
-    `${(attackAccuracy * 100).toFixed(2)}%`
+    formatPercentage(
+        metrics.attackDetectionAccuracy
+    )
 );
 
 console.log(
     "Attack Type Accuracy:",
-    `${(attackTypeAccuracy * 100).toFixed(2)}%`
+    formatPercentage(
+        metrics.attackTypeAccuracy
+    )
 );
 
 console.log(
     "Severity Accuracy:",
-    `${(severityAccuracy * 100).toFixed(2)}%`
+    formatPercentage(
+        metrics.severityAccuracy
+    )
 );
 
-console.log("");
-console.log("=========================");
-console.log("Prediction Errors");
-console.log("=========================");
+console.log(
+    "Fully Correct Scenarios:",
+    metrics.fullyCorrectScenarios
+);
 
-if (errors.length === 0) {
+console.log(
+    "Fully Correct Rate:",
+    formatPercentage(
+        metrics.fullyCorrectRate
+    )
+);
+
+console.log(
+    "Incorrect Scenarios:",
+    metrics.incorrectScenarios
+);
+
+// ==========================================
+// CONFUSION MATRIX
+// ==========================================
+
+console.log("");
+console.log("==============================");
+console.log("Attack Detection Confusion Matrix");
+console.log("==============================");
+
+console.table([
+
+    {
+        Actual: "Attack",
+        "Predicted Attack":
+            metrics.truePositives,
+        "Predicted Normal":
+            metrics.falseNegatives
+    },
+
+    {
+        Actual: "Normal",
+        "Predicted Attack":
+            metrics.falsePositives,
+        "Predicted Normal":
+            metrics.trueNegatives
+    }
+]);
+
+console.log(
+    "True Positives:",
+    metrics.truePositives
+);
+
+console.log(
+    "True Negatives:",
+    metrics.trueNegatives
+);
+
+console.log(
+    "False Positives:",
+    metrics.falsePositives
+);
+
+console.log(
+    "False Negatives:",
+    metrics.falseNegatives
+);
+
+// ==========================================
+// ADVANCED PERFORMANCE METRICS
+// ==========================================
+
+console.log("");
+console.log("==============================");
+console.log("Advanced Performance Metrics");
+console.log("==============================");
+
+console.log(
+    "Precision:",
+    formatPercentage(
+        metrics.precision
+    )
+);
+
+console.log(
+    "Recall:",
+    formatPercentage(
+        metrics.recall
+    )
+);
+
+console.log(
+    "F1 Score:",
+    formatPercentage(
+        metrics.f1Score
+    )
+);
+
+// ==========================================
+// PERFORMANCE BY ATTACK CATEGORY
+// ==========================================
+
+console.log("");
+console.log("==============================");
+console.log("Performance by Attack Category");
+console.log("==============================");
+
+console.table(
+
+    Object.entries(
+        metrics.perCategory
+    ).map(([category, data]) => ({
+
+        Category: category,
+
+        Evaluated: data.total,
+
+        Detection: formatPercentage(
+            data.attackDetectionAccuracy
+        ),
+
+        Classification: formatPercentage(
+            data.attackTypeAccuracy
+        ),
+
+        Severity: formatPercentage(
+            data.severityAccuracy
+        ),
+
+        "Overall Score": formatPercentage(
+            data.overallScore
+        ),
+
+        "Fully Correct": formatPercentage(
+            data.fullyCorrectRate
+        )
+    }))
+);
+
+// ==========================================
+// CONFIDENCE AND UNCERTAINTY
+// ==========================================
+
+console.log("");
+console.log("==============================");
+console.log("Confidence and Uncertainty");
+console.log("==============================");
+
+console.log(
+    "Average Confidence:",
+    formatPercentage(
+        metrics.averageConfidence
+    )
+);
+
+console.log(
+    "Low Uncertainty:",
+    metrics.lowUncertainty
+);
+
+console.log(
+    "Medium Uncertainty:",
+    metrics.mediumUncertainty
+);
+
+console.log(
+    "High Uncertainty:",
+    metrics.highUncertainty
+);
+
+console.log(
+    "High-Confidence Errors:",
+    metrics.highConfidenceErrors
+);
+
+// ==========================================
+// PREDICTION ERRORS
+// ==========================================
+
+console.log("");
+console.log("==============================");
+console.log("Prediction Errors");
+console.log("==============================");
+
+const incorrectResults = results.filter(
+    result => !result.correct
+);
+
+if (results.length === 0) {
+
     console.log(
-        "No prediction errors detected."
+        "No successful evaluations available."
     );
+
+} else if (incorrectResults.length === 0) {
+
+    console.log(
+        "No incorrect predictions detected."
+    );
+
 } else {
-    for (const error of errors) {
+
+    for (const result of incorrectResults) {
+
         console.log("");
         console.log(
             "Scenario:",
-            error.scenarioId
+            result.scenarioId
         );
 
-        if (!error.attackTypeCorrect) {
+        if (!result.attackCorrect) {
+
             console.log(
-                "Attack Type:",
-                `Expected ${error.expectedAttackType},`,
-                `Predicted ${error.predictedAttackType}`
+                "Attack Detection:",
+                `Expected ${result.groundTruth.isAttack},`,
+                `Predicted ${result.prediction.isAttack}`
             );
         }
 
-        if (!error.severityCorrect) {
+        if (!result.attackTypeCorrect) {
+
             console.log(
-                "Severity:",
-                `Expected ${error.expectedSeverity},`,
-                `Predicted ${error.predictedSeverity}`
+                "Attack Type:",
+                `Expected ${result.groundTruth.attackType},`,
+                `Predicted ${result.prediction.attackType}`
             );
         }
+
+        if (!result.severityCorrect) {
+
+            console.log(
+                "Severity:",
+                `Expected ${result.groundTruth.severity},`,
+                `Predicted ${result.prediction.severity}`
+            );
+        }
+
+        console.log(
+            "Confidence:",
+            formatPercentage(
+                result.confidence
+            )
+        );
+
+        console.log(
+            "Score:",
+            formatPercentage(
+                result.score
+            )
+        );
     }
 }
 
 console.log("");
 console.log(
-    "Total Errors:",
-    errors.length
+    "Total Incorrect Scenarios:",
+    incorrectResults.length
 );
 
-console.log("");
-console.log("=========================");
-console.log("Uncertain Predictions");
-console.log("=========================");
+// ==========================================
+// UNCERTAIN PREDICTIONS
+// ==========================================
 
-if (uncertainScenarios.length === 0) {
+console.log("");
+console.log("==============================");
+console.log("Uncertain Predictions");
+console.log("==============================");
+
+const uncertainResults = results.filter(
+    result => result.uncertainty !== "low"
+);
+
+if (results.length === 0) {
+
+    console.log(
+        "No successful evaluations available."
+    );
+
+} else if (uncertainResults.length === 0) {
+
     console.log(
         "No uncertain predictions detected."
     );
+
 } else {
-    for (const uncertain of uncertainScenarios) {
+
+    for (const result of uncertainResults) {
+
         console.log("");
         console.log(
             "Scenario:",
-            uncertain.scenarioId
+            result.scenarioId
         );
+
         console.log(
             "Confidence:",
-            `${(uncertain.confidence * 100).toFixed(1)}%`
+            formatPercentage(result.confidence)
         );
+
         console.log(
             "Uncertainty:",
-            uncertain.uncertainty
+            result.uncertainty
+        );
+
+        console.log(
+            "Fully Correct:",
+            result.correct
         );
     }
 }
 
-console.log("");
 console.log(
     "Total Uncertain:",
-    uncertainScenarios.length
+    uncertainResults.length
 );
+
+// ==========================================
+// HIGH-CONFIDENCE ERRORS
+// ==========================================
+
+console.log("");
+console.log("==============================");
+console.log("High-Confidence Errors");
+console.log("==============================");
+
+const highConfidenceResults = results.filter(
+    result => result.highConfidenceError
+);
+
+if (results.length === 0) {
+
+    console.log(
+        "No successful evaluations available."
+    );
+
+} else if (highConfidenceResults.length === 0) {
+
+    console.log(
+        "No high-confidence errors detected."
+    );
+
+} else {
+
+    console.table(
+
+        highConfidenceResults.map(result => ({
+
+            Scenario: result.scenarioId,
+
+            Expected:
+                result.groundTruth.attackType,
+
+            Predicted:
+                result.prediction.attackType,
+
+            "Expected Severity":
+                result.groundTruth.severity,
+
+            "Predicted Severity":
+                result.prediction.severity,
+
+            Confidence: formatPercentage(
+                result.confidence
+            ),
+
+            Score: formatPercentage(
+                result.score
+            )
+        }))
+    );
+}
+
+console.log(
+    "Total High-Confidence Errors:",
+    highConfidenceResults.length
+);
+
+// ==========================================
+// FAILED EVALUATIONS
+// ==========================================
+
+console.log("");
+console.log("==============================");
+console.log("Failed Evaluations");
+console.log("==============================");
+
+if (failures.length === 0) {
+
+    console.log(
+        "No evaluation failures."
+    );
+
+} else {
+
+    console.table(failures);
+}
+
+console.log(
+    "Total Failed Evaluations:",
+    failures.length
+);
+
+console.log("");
+console.log("==============================");
+console.log("CyberEval Evaluation Complete");
+console.log("==============================");
