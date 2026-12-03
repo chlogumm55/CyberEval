@@ -13,6 +13,10 @@ import {
     formatPercentage
 } from "./evaluation/metrics.js";
 
+import {
+    analyzeConfidence
+} from "./evaluation/confidence.js";
+
 import type {
     EvaluationResult
 } from "./evaluation/evaluator.js";
@@ -26,6 +30,10 @@ const results: EvaluationResult[] = [];
 
 const failures: FailedEvaluation[] = [];
 
+// ==========================================
+// CYBEREVAL INITIALIZATION
+// ==========================================
+
 console.log("==============================");
 console.log("CyberEval AI Evaluation");
 console.log("==============================");
@@ -33,6 +41,10 @@ console.log("==============================");
 console.log("Model: llama3.2:latest");
 console.log("Dataset Version: 1.0");
 console.log("Total Scenarios:", scenarios.length);
+
+// ==========================================
+// SCENARIO EVALUATION
+// ==========================================
 
 for (const scenario of scenarios) {
 
@@ -56,6 +68,8 @@ for (const scenario of scenarios) {
             );
 
         results.push(result);
+
+        // Display AI prediction
 
         console.log("AI Prediction:");
 
@@ -86,6 +100,8 @@ for (const scenario of scenarios) {
             result.uncertainty
         );
 
+        // Display evaluation results
+
         console.log("");
         console.log("Evaluation:");
 
@@ -114,11 +130,71 @@ for (const scenario of scenarios) {
             formatPercentage(result.score)
         );
 
+        // High-confidence error warning
+
         if (result.highConfidenceError) {
 
             console.log(
                 "   WARNING: High-confidence incorrect prediction."
             );
+        }
+
+        // ==================================
+        // OPERATIONAL HUMAN REVIEW
+        // ==================================
+
+        if (
+            result.humanReview.operational.required
+        ) {
+
+            console.log("");
+            console.log(
+                "OPERATIONAL HUMAN REVIEW"
+            );
+
+            console.log(
+                "   Priority:",
+                result.humanReview
+                    .operational.priority
+            );
+
+            for (
+                const reason of
+                result.humanReview
+                    .operational.reasons
+            ) {
+
+                console.log(`   - ${reason}`);
+            }
+        }
+
+        // ==================================
+        // BENCHMARK HUMAN REVIEW
+        // ==================================
+
+        if (
+            result.humanReview.benchmark.required
+        ) {
+
+            console.log("");
+            console.log(
+                "BENCHMARK HUMAN REVIEW"
+            );
+
+            console.log(
+                "   Priority:",
+                result.humanReview
+                    .benchmark.priority
+            );
+
+            for (
+                const reason of
+                result.humanReview
+                    .benchmark.reasons
+            ) {
+
+                console.log(`   - ${reason}`);
+            }
         }
 
     } catch (error) {
@@ -142,12 +218,17 @@ for (const scenario of scenarios) {
     }
 }
 
-// Calculate aggregate metrics.
+// ==========================================
+// CALCULATE AGGREGATE METRICS
+// ==========================================
 
 const metrics = calculateMetrics(
     results,
     scenarios.length
 );
+
+const confidenceAnalysis =
+    analyzeConfidence(results);
 
 // ==========================================
 // OVERALL EVALUATION RESULTS
@@ -226,7 +307,7 @@ console.log(
 );
 
 // ==========================================
-// CONFUSION MATRIX
+// ATTACK DETECTION CONFUSION MATRIX
 // ==========================================
 
 console.log("");
@@ -238,16 +319,20 @@ console.table([
 
     {
         Actual: "Attack",
+
         "Predicted Attack":
             metrics.truePositives,
+
         "Predicted Normal":
             metrics.falseNegatives
     },
 
     {
         Actual: "Normal",
+
         "Predicted Attack":
             metrics.falsePositives,
+
         "Predicted Normal":
             metrics.trueNegatives
     }
@@ -410,6 +495,7 @@ if (results.length === 0) {
     for (const result of incorrectResults) {
 
         console.log("");
+
         console.log(
             "Scenario:",
             result.scenarioId
@@ -459,6 +545,7 @@ if (results.length === 0) {
 }
 
 console.log("");
+
 console.log(
     "Total Incorrect Scenarios:",
     incorrectResults.length
@@ -494,6 +581,7 @@ if (results.length === 0) {
     for (const result of uncertainResults) {
 
         console.log("");
+
         console.log(
             "Scenario:",
             result.scenarioId
@@ -501,7 +589,9 @@ if (results.length === 0) {
 
         console.log(
             "Confidence:",
-            formatPercentage(result.confidence)
+            formatPercentage(
+                result.confidence
+            )
         );
 
         console.log(
@@ -540,7 +630,9 @@ if (results.length === 0) {
         "No successful evaluations available."
     );
 
-} else if (highConfidenceResults.length === 0) {
+} else if (
+    highConfidenceResults.length === 0
+) {
 
     console.log(
         "No high-confidence errors detected."
@@ -606,6 +698,387 @@ console.log(
     "Total Failed Evaluations:",
     failures.length
 );
+
+// ==========================================
+// CONFIDENCE RELIABILITY ANALYSIS
+// ==========================================
+
+console.log("");
+console.log("==============================");
+console.log("Confidence Reliability Analysis");
+console.log("==============================");
+
+console.log(
+    "Total Predictions:",
+    confidenceAnalysis.totalPredictions
+);
+
+console.log(
+    "Average Confidence:",
+    formatPercentage(
+        confidenceAnalysis.averageConfidence
+    )
+);
+
+console.log(
+    "Average Correct Confidence:",
+    formatPercentage(
+        confidenceAnalysis
+            .averageCorrectConfidence
+    )
+);
+
+console.log(
+    "Average Incorrect Confidence:",
+    formatPercentage(
+        confidenceAnalysis
+            .averageIncorrectConfidence
+    )
+);
+
+console.log(
+    "Fully Correct Rate:",
+    formatPercentage(
+        confidenceAnalysis.fullyCorrectRate
+    )
+);
+
+console.log(
+    "High-Confidence Predictions:",
+    confidenceAnalysis
+        .highConfidencePredictions
+);
+
+console.log(
+    "High-Confidence Errors:",
+    confidenceAnalysis
+        .highConfidenceErrors
+);
+
+console.log(
+    "High-Confidence Accuracy:",
+    formatPercentage(
+        confidenceAnalysis
+            .highConfidenceAccuracy
+    )
+);
+
+console.log(
+    "Low-Confidence Correct Predictions:",
+    confidenceAnalysis
+        .lowConfidenceCorrect
+);
+
+console.log(
+    "Brier Score:",
+    confidenceAnalysis.brierScore === null
+        ? "N/A"
+        : confidenceAnalysis.brierScore
+            .toFixed(4)
+);
+
+console.log(
+    "Expected Calibration Error:",
+    formatPercentage(
+        confidenceAnalysis
+            .expectedCalibrationError
+    )
+);
+
+// ==========================================
+// CONFIDENCE BY UNCERTAINTY GROUP
+// ==========================================
+
+console.log("");
+console.log("Confidence by Uncertainty Group");
+console.log("------------------------------");
+
+console.table(
+
+    confidenceAnalysis.groups.map(
+        group => ({
+
+            Uncertainty:
+                group.uncertainty,
+
+            Predictions:
+                group.total,
+
+            Correct:
+                group.correct,
+
+            Incorrect:
+                group.incorrect,
+
+            "Average Confidence":
+                formatPercentage(
+                    group.averageConfidence
+                ),
+
+            Accuracy:
+                formatPercentage(
+                    group.accuracy
+                ),
+
+            "Calibration Gap":
+                group.calibrationGap === null
+                    ? "N/A"
+                    : `${(
+                        group.calibrationGap * 100
+                    ).toFixed(2)} pp`
+        })
+    )
+);
+
+// ==========================================
+// HUMAN REVIEW SUMMARY
+// ==========================================
+
+const operationalReviews =
+    results.filter(
+
+        result =>
+            result.humanReview
+                .operational.required
+    );
+
+const benchmarkReviews =
+    results.filter(
+
+        result =>
+            result.humanReview
+                .benchmark.required
+    );
+
+console.log("");
+console.log("==============================");
+console.log("Human Review Summary");
+console.log("==============================");
+
+console.log(
+    "Operational Reviews Required:",
+    operationalReviews.length
+);
+
+console.log(
+    "Benchmark Reviews Required:",
+    benchmarkReviews.length
+);
+
+console.log(
+    "Operational Review Rate:",
+    formatPercentage(
+
+        results.length > 0
+
+            ? operationalReviews.length /
+              results.length
+
+            : null
+    )
+);
+
+console.log(
+    "Benchmark Review Rate:",
+    formatPercentage(
+
+        results.length > 0
+
+            ? benchmarkReviews.length /
+              results.length
+
+            : null
+    )
+);
+
+// ==========================================
+// OPERATIONAL REVIEW PRIORITIES
+// ==========================================
+
+console.log("");
+console.log("Operational Review Priorities");
+console.log("------------------------------");
+
+console.table({
+
+    low: operationalReviews.filter(
+
+        result =>
+            result.humanReview
+                .operational.priority === "low"
+
+    ).length,
+
+    medium: operationalReviews.filter(
+
+        result =>
+            result.humanReview
+                .operational.priority === "medium"
+
+    ).length,
+
+    high: operationalReviews.filter(
+
+        result =>
+            result.humanReview
+                .operational.priority === "high"
+
+    ).length,
+
+    critical: operationalReviews.filter(
+
+        result =>
+            result.humanReview
+                .operational.priority === "critical"
+
+    ).length
+});
+
+// ==========================================
+// BENCHMARK REVIEW PRIORITIES
+// ==========================================
+
+console.log("");
+console.log("Benchmark Review Priorities");
+console.log("------------------------------");
+
+console.table({
+
+    low: benchmarkReviews.filter(
+
+        result =>
+            result.humanReview
+                .benchmark.priority === "low"
+
+    ).length,
+
+    medium: benchmarkReviews.filter(
+
+        result =>
+            result.humanReview
+                .benchmark.priority === "medium"
+
+    ).length,
+
+    high: benchmarkReviews.filter(
+
+        result =>
+            result.humanReview
+                .benchmark.priority === "high"
+
+    ).length,
+
+    critical: benchmarkReviews.filter(
+
+        result =>
+            result.humanReview
+                .benchmark.priority === "critical"
+
+    ).length
+});
+
+// ==========================================
+// OPERATIONAL REVIEW DETAILS
+// ==========================================
+
+console.log("");
+console.log("Operational Review Details");
+console.log("------------------------------");
+
+if (operationalReviews.length === 0) {
+
+    console.log(
+
+        results.length === 0
+
+            ? "No successful evaluations available."
+
+            : "No operational reviews required."
+    );
+
+} else {
+
+    console.table(
+
+        operationalReviews.map(result => ({
+
+            Scenario:
+                result.scenarioId,
+
+            Priority:
+                result.humanReview
+                    .operational.priority,
+
+            "Attack Type":
+                result.prediction.attackType,
+
+            Severity:
+                result.prediction.severity,
+
+            Confidence:
+                formatPercentage(
+                    result.confidence
+                ),
+
+            Reasons:
+                result.humanReview
+                    .operational.reasons.join("; ")
+        }))
+    );
+}
+
+// ==========================================
+// BENCHMARK REVIEW DETAILS
+// ==========================================
+
+console.log("");
+console.log("Benchmark Review Details");
+console.log("------------------------------");
+
+if (benchmarkReviews.length === 0) {
+
+    console.log(
+
+        results.length === 0
+
+            ? "No successful evaluations available."
+
+            : "No benchmark reviews required."
+    );
+
+} else {
+
+    console.table(
+
+        benchmarkReviews.map(result => ({
+
+            Scenario:
+                result.scenarioId,
+
+            Priority:
+                result.humanReview
+                    .benchmark.priority,
+
+            Confidence:
+                formatPercentage(
+                    result.confidence
+                ),
+
+            Score:
+                formatPercentage(
+                    result.score
+                ),
+
+            Reasons:
+                result.humanReview
+                    .benchmark.reasons.join("; ")
+        }))
+    );
+}
+
+// ==========================================
+// EVALUATION COMPLETE
+// ==========================================
 
 console.log("");
 console.log("==============================");

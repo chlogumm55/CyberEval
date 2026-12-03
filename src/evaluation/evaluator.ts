@@ -7,6 +7,14 @@ import type {
     AIPrediction
 } from "../ai/ollama.js";
 
+import {
+    assessHumanReview
+} from "./humanReview.js";
+
+import type {
+    HumanReviewResult
+} from "./humanReview.js";
+
 export type Uncertainty =
     | "low"
     | "medium"
@@ -15,23 +23,31 @@ export type Uncertainty =
 export interface EvaluationResult {
 
     scenarioId: string;
+
     scenarioType: ScenarioType;
 
     prediction: AIPrediction;
 
-    groundTruth: SecurityScenario["groundTruth"];
+    groundTruth:
+        SecurityScenario["groundTruth"];
 
     attackCorrect: boolean;
+
     attackTypeCorrect: boolean;
+
     severityCorrect: boolean;
 
     score: number;
+
     correct: boolean;
 
     confidence: number;
+
     uncertainty: Uncertainty;
 
     highConfidenceError: boolean;
+
+    humanReview: HumanReviewResult;
 }
 
 export function evaluatePrediction(
@@ -40,28 +56,38 @@ export function evaluatePrediction(
 ): EvaluationResult {
 
     const attackCorrect =
+
         scenario.groundTruth.isAttack ===
         prediction.isAttack;
 
     const attackTypeCorrect =
+
         scenario.groundTruth.attackType ===
         prediction.attackType;
 
     const severityCorrect =
+
         scenario.groundTruth.severity ===
         prediction.severity;
 
     const correctAnswers = [
+
         attackCorrect,
+
         attackTypeCorrect,
+
         severityCorrect
+
     ].filter(Boolean).length;
 
     const score = correctAnswers / 3;
 
     const correct =
+
         attackCorrect &&
+
         attackTypeCorrect &&
+
         severityCorrect;
 
     let uncertainty: Uncertainty;
@@ -70,7 +96,9 @@ export function evaluatePrediction(
 
         uncertainty = "low";
 
-    } else if (prediction.confidence >= 0.50) {
+    } else if (
+        prediction.confidence >= 0.50
+    ) {
 
         uncertainty = "medium";
 
@@ -80,8 +108,17 @@ export function evaluatePrediction(
     }
 
     const highConfidenceError =
+
         !correct &&
+
         prediction.confidence >= 0.80;
+
+    const humanReview = assessHumanReview(
+
+        scenario,
+
+        prediction
+    );
 
     return {
 
@@ -111,6 +148,8 @@ export function evaluatePrediction(
 
         uncertainty,
 
-        highConfidenceError
+        highConfidenceError,
+
+        humanReview
     };
 }
