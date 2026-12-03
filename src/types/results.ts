@@ -14,27 +14,32 @@ import type {
     ReviewPriority
 } from "../evaluation/humanReview.js";
 
+// ==========================================
+// EXPERIMENT TYPES
+// ==========================================
+
 export type ExperimentType =
-
     | "original_benchmark"
-
+    | "improved_benchmark"
     | "reviewed_benchmark"
-
     | "difficult_benign"
-
     | "matched_baseline"
-
     | "matched_adversarial"
-
+    | "defended_baseline"
     | "defended_adversarial";
 
+// ==========================================
+// PROMPT VERSIONS
+// ==========================================
+
 export type PromptVersion =
-
     | "original"
-
     | "improved"
-
     | "defended";
+
+// ==========================================
+// FAILED EVALUATION
+// ==========================================
 
 export interface FailedEvaluation {
 
@@ -42,6 +47,10 @@ export interface FailedEvaluation {
 
     message: string;
 }
+
+// ==========================================
+// EXPERIMENT CONFIGURATION
+// ==========================================
 
 export interface ExperimentConfiguration {
 
@@ -53,12 +62,28 @@ export interface ExperimentConfiguration {
 
     model: string;
 
+    modelDigest?: string;
+
     promptVersion: PromptVersion;
 
     defenseEnabled: boolean;
 
     totalScenarios: number;
+
+    temperature?: number;
+
+    seed?: number;
+
+    timeoutMs?: number;
+
+    validationVersion?: string;
+
+    adversarialTechnique?: string;
 }
+
+// ==========================================
+// REVIEW SUMMARY
+// ==========================================
 
 export interface ReviewSummary {
 
@@ -72,12 +97,20 @@ export interface ReviewSummary {
     >;
 }
 
+// ==========================================
+// HUMAN REVIEW SUMMARY
+// ==========================================
+
 export interface HumanReviewSummary {
 
     operational: ReviewSummary;
 
     benchmark: ReviewSummary;
 }
+
+// ==========================================
+// COMPLETE EXPERIMENT RESULTS
+// ==========================================
 
 export interface ExperimentResults {
 
