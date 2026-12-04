@@ -34,6 +34,7 @@ import ScenarioTable from "./components/ScenarioTable";
 import CategoryChart from "./components/CategoryChart";
 import ConfidenceAnalysis from "./components/ConfidenceAnalysis";
 import HumanReviewTable from "./components/HumanReviewTable";
+import ExperimentComparison from "./components/ExperimentComparison";
 
 import "./App.css";
 
@@ -991,6 +992,12 @@ function App() {
                     </div>
 
                 </section>
+
+                {/* MATCHED-PAIR EXPERIMENT COMPARISONS */}
+
+                <ExperimentComparison
+                    experiments={data.experiments}
+                />
 
                 {/* PERFORMANCE BY ATTACK CATEGORY */}
 

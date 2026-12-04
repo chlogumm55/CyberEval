@@ -1290,3 +1290,204 @@ tbody tr:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   EXPERIMENT COMPARISON SELECTOR
+========================================= */
+
+.comparison-selector {
+  margin: 24px 0;
+  padding: 20px;
+  background: #0b1120;
+  border: 1px solid #263448;
+  border-radius: 8px;
+}
+
+.comparison-selector p {
+  margin: 14px 0 0;
+  line-height: 1.7;
+}
+
+/* =========================================
+   COMPARISON SUMMARY CARDS
+========================================= */
+
+.comparison-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.comparison-summary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  background: #0b1120;
+  border: 1px solid #263448;
+  border-radius: 8px;
+}
+
+.comparison-summary-card span {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.comparison-summary-card strong {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   OVERALL PERFORMANCE IMPACT
+========================================= */
+
+.comparison-impact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 26px;
+  margin: 24px 0;
+  background: #0b1120;
+  border: 1px solid #263448;
+  border-radius: 8px;
+}
+
+.comparison-impact > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comparison-impact span {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.comparison-impact strong {
+  font-size: 38px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   COMPARISON CHART
+========================================= */
+
+.comparison-chart-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin: 24px 0;
+}
+
+.comparison-chart-inner {
+  width: 100%;
+  min-width: 760px;
+}
+
+/* =========================================
+   COMPARISON TABLE
+========================================= */
+
+.comparison-table {
+  min-width: 700px;
+}
+
+.comparison-table th {
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.comparison-table td {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison-table td:first-child {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.comparison-table td:last-child {
+  font-weight: 600;
+}
+
+/* =========================================
+   CORRECTNESS TRANSITIONS
+========================================= */
+
+.transition-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.transition-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: #0b1120;
+  border: 1px solid #263448;
+  border-radius: 8px;
+}
+
+.transition-card span {
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.transition-card strong {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.transition-card p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* =========================================
+   COMPARISON RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1100px) {
+  .comparison-summary,
+  .transition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .comparison-selector,
+  .comparison-summary-card,
+  .transition-card {
+    padding: 16px;
+  }
+
+  .comparison-impact {
+    padding: 20px;
+  }
+
+  .comparison-impact strong {
+    font-size: 30px;
+  }
+
+  .comparison-summary-card strong,
+  .transition-card strong {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 400px) {
+  .comparison-summary,
+  .transition-grid {
+    grid-template-columns: 1fr;
+  }
+}
