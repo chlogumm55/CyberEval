@@ -33,6 +33,7 @@ import type {
 import ScenarioTable from "./components/ScenarioTable";
 import CategoryChart from "./components/CategoryChart";
 import ConfidenceAnalysis from "./components/ConfidenceAnalysis";
+import HumanReviewTable from "./components/HumanReviewTable";
 
 import "./App.css";
 
@@ -1093,6 +1094,13 @@ function App() {
                     </div>
 
                 </section>
+
+                {/* DETAILED HUMAN OVERSIGHT ANALYSIS */}
+
+                <HumanReviewTable
+                    key={experiment.experimentId}
+                    results={experiment.results}
+                />
 
                 {/* INDIVIDUAL SCENARIO RESULTS */}
 

@@ -1089,3 +1089,204 @@ tbody tr:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   HUMAN REVIEW SUMMARY
+========================================= */
+
+.human-review-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.human-review-summary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  background: #0b1120;
+  border: 1px solid #263448;
+  border-radius: 8px;
+}
+
+.human-review-summary-card span {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.human-review-summary-card strong {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   REVIEW COVERAGE ANALYSIS
+========================================= */
+
+.review-analysis-grid {
+  margin: 24px 0;
+}
+
+.review-analysis-card {
+  min-width: 0;
+  padding: 22px;
+  background: #0b1120;
+  border: 1px solid #263448;
+  border-radius: 8px;
+}
+
+.review-analysis-card h3 {
+  margin: 0 0 12px;
+  color: #f1f5f9;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.review-analysis-card .progress-track {
+  margin-bottom: 18px;
+}
+
+.review-note {
+  margin: 18px 0 0;
+  line-height: 1.7;
+}
+
+/* =========================================
+   HUMAN REVIEW RECORDS TABLE
+========================================= */
+
+.human-review-table {
+  min-width: 1700px;
+}
+
+.human-review-table th {
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.human-review-table td {
+  vertical-align: top;
+  font-size: 13px;
+}
+
+.review-required {
+  color: #f59e0b;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.review-reasons {
+  min-width: 240px;
+  max-width: 340px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.review-reasons ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.review-reasons li {
+  margin-bottom: 6px;
+}
+
+.review-reasons li:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   REVIEW PRIORITY BADGES
+========================================= */
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 65px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.priority-none {
+  background: rgba(148, 163, 184, 0.1);
+  color: #94a3b8;
+}
+
+.priority-low {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+}
+
+.priority-medium {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+}
+
+.priority-high {
+  background: rgba(249, 115, 22, 0.14);
+  color: #fb923c;
+}
+
+.priority-critical {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+/* =========================================
+   MISSED REVIEW HIGHLIGHTING
+========================================= */
+
+.missed-review-row {
+  background: rgba(248, 113, 113, 0.035);
+}
+
+.missed-review-row:hover {
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.missed-review-row td:first-child {
+  box-shadow: inset 3px 0 0 #f87171;
+}
+
+/* =========================================
+   HUMAN REVIEW RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1100px) {
+  .human-review-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .review-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-analysis-card {
+    padding: 16px;
+  }
+
+  .human-review-summary-card {
+    padding: 16px;
+  }
+
+  .human-review-summary-card strong {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 400px) {
+  .human-review-summary {
+    grid-template-columns: 1fr;
+  }
+}
