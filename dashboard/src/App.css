@@ -784,3 +784,145 @@ tbody tr:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   CATEGORY PERFORMANCE SUMMARY
+========================================= */
+
+.category-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.category-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: #0b1120;
+  border: 1px solid #263448;
+  border-radius: 8px;
+}
+
+.category-summary-card span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.category-summary-card strong {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.category-summary-card p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+/* =========================================
+   CATEGORY CHART CONTROLS
+========================================= */
+
+.category-chart-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin: 24px 0;
+}
+
+.category-chart-controls .filter-group {
+  width: 100%;
+  max-width: 300px;
+}
+
+.category-chart-controls select {
+  min-height: 44px;
+}
+
+/* =========================================
+   CATEGORY STATISTICS TABLE
+========================================= */
+
+.category-table-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 32px 0 18px;
+  color: #f1f5f9;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.category-table-heading svg {
+  color: #60a5fa;
+}
+
+.category-table {
+  min-width: 950px;
+}
+
+.category-table th {
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.category-table td {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.category-name {
+  color: #93c5fd;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.category-count {
+  display: block;
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.performance-medium {
+  color: #f59e0b;
+}
+
+.category-note {
+  margin: 20px 0 0;
+  line-height: 1.7;
+}
+
+/* =========================================
+   CATEGORY RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 900px) {
+  .category-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .category-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .category-chart-controls {
+    justify-content: stretch;
+  }
+
+  .category-chart-controls .filter-group {
+    max-width: none;
+  }
+
+  .category-summary-card {
+    padding: 16px;
+  }
+
+  .category-summary-card strong {
+    font-size: 24px;
+  }
+}
