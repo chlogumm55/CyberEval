@@ -30,6 +30,8 @@ import type {
     DashboardData
 } from "./types/results";
 
+import ScenarioTable from "./components/ScenarioTable";
+
 import "./App.css";
 
 // ==========================================
@@ -1076,6 +1078,13 @@ function App() {
                     </div>
 
                 </section>
+
+                {/* INDIVIDUAL SCENARIO RESULTS */}
+
+                <ScenarioTable
+                    key={experiment.experimentId}
+                    results={experiment.results}
+                />
 
                 {/* FAILED EVALUATIONS */}
 
