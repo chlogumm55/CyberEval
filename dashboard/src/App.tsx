@@ -32,6 +32,7 @@ import type {
 
 import ScenarioTable from "./components/ScenarioTable";
 import CategoryChart from "./components/CategoryChart";
+import ConfidenceAnalysis from "./components/ConfidenceAnalysis";
 
 import "./App.css";
 
@@ -994,6 +995,12 @@ function App() {
 
                 <CategoryChart
                     key={experiment.experimentId}
+                    results={experiment.results}
+                />
+
+                {/* DETAILED CONFIDENCE ANALYSIS */}
+
+                <ConfidenceAnalysis
                     results={experiment.results}
                 />
 
