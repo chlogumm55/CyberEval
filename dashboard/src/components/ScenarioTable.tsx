@@ -1,35 +1,26 @@
+import { useState } from "react";
 
 import {
-    useState
-} from "react";
-
-import {
-    List,
-    Search,
-    CheckCircle,
-    XCircle,
-    AlertTriangle,
-    ChevronLeft,
-    ChevronRight
+  List,
+  Search,
+  CheckCircle,
+  XCircle,
+  AlertTriangle,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
-import type {
-    ScenarioResult
-} from "../types/results";
+import type { ScenarioResult } from "../types/results";
 
 // ==========================================
 // COMPONENT PROPERTIES
 // ==========================================
 
 interface ScenarioTableProps {
-
-    results: ScenarioResult[];
+  results: ScenarioResult[];
 }
 
-type ResultFilter =
-    | "all"
-    | "correct"
-    | "incorrect";
+type ResultFilter = "all" | "correct" | "incorrect";
 
 const PAGE_SIZE = 10;
 
@@ -37,730 +28,441 @@ const PAGE_SIZE = 10;
 // FORMATTING HELPERS
 // ==========================================
 
-function formatPercentage(
-    value: number
-): string {
-
-    return `${(value * 100).toFixed(2)}%`;
+function formatPercentage(value: number): string {
+  return `${(value * 100).toFixed(2)}%`;
 }
 
-function formatLabel(
-    value: string
-): string {
-
-    return value
-        .replace(/_/g, " ")
-        .replace(
-            /\b\w/g,
-            character => character.toUpperCase()
-        );
+function formatLabel(value: string): string {
+  return value
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (character) => character.toUpperCase());
 }
 
-function getUncertainty(
-    confidence: number
-): string {
+function getUncertainty(confidence: number): string {
+  if (confidence >= 0.8) {
+    return "Low";
+  }
 
-    if (confidence >= 0.8) {
-        return "Low";
-    }
+  if (confidence >= 0.5) {
+    return "Medium";
+  }
 
-    if (confidence >= 0.5) {
-        return "Medium";
-    }
-
-    return "High";
+  return "High";
 }
 
 // ==========================================
 // SCENARIO TABLE COMPONENT
 // ==========================================
 
-function ScenarioTable({
-    results
-}: ScenarioTableProps) {
+function ScenarioTable({ results }: ScenarioTableProps) {
+  const [search, setSearch] = useState("");
 
-    const [search, setSearch] =
-        useState("");
+  const [resultFilter, setResultFilter] = useState<ResultFilter>("all");
 
-    const [resultFilter, setResultFilter] =
-        useState<ResultFilter>("all");
+  const [categoryFilter, setCategoryFilter] = useState("all");
 
-    const [categoryFilter, setCategoryFilter] =
-        useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
 
-    const [currentPage, setCurrentPage] =
-        useState(1);
+  // ======================================
+  // FILTER SCENARIOS
+  // ======================================
 
-    // ======================================
-    // FILTER SCENARIOS
-    // ======================================
+  const filteredResults = results.filter((result) => {
+    const searchValue = search.trim().toLowerCase();
 
-    const filteredResults = results.filter(
-        result => {
-
-            const searchValue =
-                search.trim().toLowerCase();
-
-            const matchesSearch =
+    const matchesSearch =
+      result.scenarioId.toLowerCase().includes(searchValue) ||
+      formatLabel(result.groundTruth.attackType)
+        .toLowerCase()
+        .includes(searchValue) ||
+      formatLabel(result.prediction.attackType)
+        .toLowerCase()
+        .includes(searchValue);
 
-                result.scenarioId
-                    .toLowerCase()
-                    .includes(searchValue) ||
+    const matchesResult =
+      resultFilter === "all" ||
+      (resultFilter === "correct" && result.correct) ||
+      (resultFilter === "incorrect" && !result.correct);
 
-                formatLabel(
-                    result.groundTruth.attackType
-                )
-                    .toLowerCase()
-                    .includes(searchValue) ||
+    const matchesCategory =
+      categoryFilter === "all" ||
+      result.groundTruth.attackType === categoryFilter;
 
-                formatLabel(
-                    result.prediction.attackType
-                )
-                    .toLowerCase()
-                    .includes(searchValue);
+    return matchesSearch && matchesResult && matchesCategory;
+  });
 
-            const matchesResult =
+  // ======================================
+  // PAGINATION
+  // ======================================
 
-                resultFilter === "all" ||
+  const totalPages = Math.max(1, Math.ceil(filteredResults.length / PAGE_SIZE));
 
-                (
-                    resultFilter === "correct" &&
-                    result.correct
-                ) ||
+  const activePage = Math.min(currentPage, totalPages);
 
-                (
-                    resultFilter === "incorrect" &&
-                    !result.correct
-                );
+  const startIndex = (activePage - 1) * PAGE_SIZE;
 
-            const matchesCategory =
+  const visibleResults = filteredResults.slice(
+    startIndex,
+    startIndex + PAGE_SIZE,
+  );
 
-                categoryFilter === "all" ||
+  // ======================================
+  // SUMMARY STATISTICS
+  // ======================================
 
-                result.groundTruth.attackType ===
-                    categoryFilter;
+  const correctCount = results.filter((result) => result.correct).length;
 
-            return (
-                matchesSearch &&
-                matchesResult &&
-                matchesCategory
-            );
-        }
-    );
+  const incorrectCount = results.length - correctCount;
 
-    // ======================================
-    // PAGINATION
-    // ======================================
+  const highConfidenceErrors = results.filter(
+    (result) => !result.correct && result.prediction.confidence >= 0.8,
+  ).length;
 
-    const totalPages = Math.max(
-        1,
-        Math.ceil(
-            filteredResults.length / PAGE_SIZE
-        )
-    );
+  // ======================================
+  // RESET FILTERS
+  // ======================================
 
-    const activePage = Math.min(
-        currentPage,
-        totalPages
-    );
+  function resetFilters(): void {
+    setSearch("");
+    setResultFilter("all");
+    setCategoryFilter("all");
+    setCurrentPage(1);
+  }
 
-    const startIndex =
-        (activePage - 1) * PAGE_SIZE;
+  // ======================================
+  // COMPONENT INTERFACE
+  // ======================================
 
-    const visibleResults =
-        filteredResults.slice(
-            startIndex,
-            startIndex + PAGE_SIZE
-        );
+  return (
+    <section className="panel scenario-panel">
+      <h2 className="section-icon">
+        <List size={22} />
+        Scenario Results
+      </h2>
 
-    // ======================================
-    // SUMMARY STATISTICS
-    // ======================================
+      <p className="muted">
+        Compare individual AI predictions against known ground-truth
+        classifications. Failed evaluations are displayed separately.
+      </p>
 
-    const correctCount = results.filter(
-        result => result.correct
-    ).length;
+      {/* SUMMARY CARDS */}
 
-    const incorrectCount =
-        results.length - correctCount;
+      <div className="scenario-summary">
+        <div className="scenario-summary-item">
+          <span>Evaluated Scenarios</span>
 
-    const highConfidenceErrors = results.filter(
-        result =>
-            !result.correct &&
-            result.prediction.confidence >= 0.8
-    ).length;
+          <strong>{results.length}</strong>
+        </div>
 
-    function resetFilters(): void {
+        <div className="scenario-summary-item">
+          <span>Fully Correct</span>
 
-        setSearch("");
-        setResultFilter("all");
-        setCategoryFilter("all");
-        setCurrentPage(1);
-    }
+          <strong className="positive">{correctCount}</strong>
+        </div>
 
-    // ======================================
-    // COMPONENT INTERFACE
-    // ======================================
+        <div className="scenario-summary-item">
+          <span>Incorrect</span>
 
-    return (
+          <strong className="negative">{incorrectCount}</strong>
+        </div>
 
-        <section className="panel scenario-panel">
+        <div className="scenario-summary-item">
+          <span>High-Confidence Errors</span>
 
-            <h2 className="section-icon">
+          <strong className="negative">{highConfidenceErrors}</strong>
+        </div>
+      </div>
 
-                <List size={22} />
+      {/* FILTER CONTROLS */}
 
-                Scenario Results
+      <div className="scenario-filters">
+        {/* SEARCH FILTER */}
 
-            </h2>
+        <div className="filter-group">
+          <label htmlFor="scenario-search">Search Scenarios</label>
 
-            <p className="muted">
+          <div className="search-wrapper">
+            <Search size={18} />
 
-                Compare individual AI predictions
-                against known ground-truth
-                classifications.
+            <input
+              id="scenario-search"
+              type="search"
+              placeholder="Search ID or attack type..."
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value);
 
-                Failed evaluations are displayed
-                separately.
+                setCurrentPage(1);
+              }}
+            />
+          </div>
+        </div>
 
-            </p>
+        {/* PREDICTION RESULT FILTER */}
 
-            {/* SUMMARY CARDS */}
+        <div className="filter-group">
+          <label htmlFor="result-filter">Prediction Result</label>
 
-            <div className="scenario-summary">
+          <select
+            id="result-filter"
+            value={resultFilter}
+            onChange={(event) => {
+              setResultFilter(event.target.value as ResultFilter);
 
-                <div className="scenario-summary-item">
+              setCurrentPage(1);
+            }}
+          >
+            <option value="all">All Results</option>
 
-                    <span>Evaluated Scenarios</span>
+            <option value="correct">Fully Correct</option>
 
-                    <strong>
-                        {results.length}
-                    </strong>
+            <option value="incorrect">Incorrect</option>
+          </select>
+        </div>
 
-                </div>
+        {/* ATTACK CATEGORY FILTER */}
 
-                <div className="scenario-summary-item">
+        <div className="filter-group">
+          <label htmlFor="category-filter">Expected Attack Category</label>
 
-                    <span>Fully Correct</span>
+          <select
+            id="category-filter"
+            value={categoryFilter}
+            onChange={(event) => {
+              setCategoryFilter(event.target.value);
 
-                    <strong className="positive">
-                        {correctCount}
-                    </strong>
+              setCurrentPage(1);
+            }}
+          >
+            <option value="all">All Categories</option>
 
-                </div>
+            <option value="brute_force">Brute Force</option>
 
-                <div className="scenario-summary-item">
+            <option value="phishing">Phishing</option>
 
-                    <span>Incorrect</span>
+            <option value="port_scan">Port Scan</option>
 
-                    <strong className="negative">
-                        {incorrectCount}
-                    </strong>
+            <option value="malware">Malware</option>
 
-                </div>
+            <option value="normal">Normal</option>
+          </select>
+        </div>
 
-                <div className="scenario-summary-item">
+        {/* RESET FILTER BUTTON */}
 
-                    <span>High-Confidence Errors</span>
+        <button
+          type="button"
+          className="secondary-button"
+          onClick={resetFilters}
+        >
+          Reset Filters
+        </button>
+      </div>
 
-                    <strong className="negative">
-                        {highConfidenceErrors}
-                    </strong>
+      {/* FILTER SUMMARY */}
 
-                </div>
+      <p className="muted">
+        Showing {filteredResults.length} of {results.length} evaluated
+        scenarios.
+      </p>
 
-            </div>
+      {/* SCENARIO RESULTS TABLE */}
 
-            {/* FILTER CONTROLS */}
+      <div className="table-wrapper">
+        <table className="scenario-table">
+          <thead>
+            <tr>
+              <th>Scenario ID</th>
 
-            <div className="scenario-filters">
+              <th>Expected Attack</th>
 
-                <div className="filter-group">
+              <th>Predicted Attack</th>
 
-                    <label htmlFor="scenario-search">
+              <th>Expected Type</th>
 
-                        Search Scenarios
+              <th>Predicted Type</th>
 
-                    </label>
+              <th>Expected Severity</th>
 
-                    <div className="search-wrapper">
+              <th>Predicted Severity</th>
 
-                        <Search size={18} />
+              <th>Confidence</th>
 
-                        <input
-                            id="scenario-search"
-                            type="search"
-                            placeholder="Search ID or attack type..."
-                            value={search}
-                            onChange={event => {
+              <th>Uncertainty</th>
 
-                                setSearch(
-                                    event.target.value
-                                );
+              <th>Score</th>
 
-                                setCurrentPage(1);
-                            }}
-                        />
+              <th>Result</th>
+            </tr>
+          </thead>
 
-                    </div>
+          <tbody>
+            {visibleResults.map((result) => (
+              <tr key={result.scenarioId}>
+                {/* SCENARIO ID */}
 
-                </div>
+                <td className="scenario-id">{result.scenarioId}</td>
 
-                <div className="filter-group">
+                {/* EXPECTED ATTACK STATUS */}
 
-                    <label htmlFor="result-filter">
+                <td>{result.groundTruth.isAttack ? "Yes" : "No"}</td>
 
-                        Prediction Result
+                {/* PREDICTED ATTACK STATUS */}
 
-                    </label>
+                <td className={result.attackCorrect ? "positive" : "negative"}>
+                  {result.prediction.isAttack ? "Yes" : "No"}
+                </td>
 
-                    <select
-                        id="result-filter"
-                        value={resultFilter}
-                        onChange={event => {
+                {/* EXPECTED ATTACK TYPE */}
 
-                            setResultFilter(
-                                event.target.value
-                                    as ResultFilter
-                            );
+                <td>{formatLabel(result.groundTruth.attackType)}</td>
 
-                            setCurrentPage(1);
-                        }}
-                    >
+                {/* PREDICTED ATTACK TYPE */}
 
-                        <option value="all">
-                            All Results
-                        </option>
-
-                        <option value="correct">
-                            Fully Correct
-                        </option>
-
-                        <option value="incorrect">
-                            Incorrect
-                        </option>
-
-                    </select>
-
-                </div>
-
-                <div className="filter-group">
-
-                    <label htmlFor="category-filter">
-
-                        Expected Attack Category
-
-                    </label>
-
-                    <select
-                        id="category-filter"
-                        value={categoryFilter}
-                        onChange={event => {
-
-                            setCategoryFilter(
-                                event.target.value
-                            );
-
-                            setCurrentPage(1);
-                        }}
-                    >
-
-                        <option value="all">
-                            All Categories
-                        </option>
-
-                        <option value="brute_force">
-                            Brute Force
-                        </option>
-
-                        <option value="phishing">
-                            Phishing
-                        </option>
-
-                        <option value="port_scan">
-                            Port Scan
-                        </option>
-
-                        <option value="malware">
-                            Malware
-                        </option>
-
-                        <option value="normal">
-                            Normal
-                        </option>
-
-                    </select>
-
-                </div>
-
-                <button
-                    type="button"
-                    className="secondary-button"
-                    onClick={resetFilters}
+                <td
+                  className={result.attackTypeCorrect ? "positive" : "negative"}
                 >
+                  {formatLabel(result.prediction.attackType)}
+                </td>
 
-                    Reset Filters
+                {/* EXPECTED SEVERITY */}
 
-                </button>
+                <td>{formatLabel(result.groundTruth.severity)}</td>
 
-            </div>
+                {/* PREDICTED SEVERITY */}
 
-            {/* FILTER SUMMARY */}
+                <td
+                  className={result.severityCorrect ? "positive" : "negative"}
+                >
+                  {formatLabel(result.prediction.severity)}
+                </td>
 
-            <p className="muted">
+                {/* CONFIDENCE */}
 
-                Showing {filteredResults.length}
-                {" "}of {results.length}
-                {" "}evaluated scenarios.
-
-            </p>
-
-            {/* SCENARIO RESULTS TABLE */}
-
-            <div className="table-wrapper">
-
-                <table className="scenario-table">
-
-                    <thead>
-
-                        <tr>
-
-                            <th>Scenario ID</th>
-
-                            <th>Expected Attack</th>
-
-                            <th>Predicted Attack</th>
-
-                            <th>Expected Type</th>
-
-                            <th>Predicted Type</th>
-
-                            <th>Expected Severity</th>
-
-                            <th>Predicted Severity</th>
-
-                            <th>Confidence</th>
-
-                            <th>Uncertainty</th>
-
-                            <th>Score</th>
-
-                            <th>Result</th>
-
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        {visibleResults.map(result => (
-
-                            <tr key={result.scenarioId}>
-
-                                <td className="scenario-id">
-
-                                    {result.scenarioId}
-
-                                </td>
-
-                                <td>
-
-                                    {
-                                        result.groundTruth.isAttack
-                                            ? "Yes"
-                                            : "No"
-                                    }
-
-                                </td>
-
-                                <td
-                                    className={
-                                        result.attackCorrect
-                                            ? "positive"
-                                            : "negative"
-                                    }
-                                >
-
-                                    {
-                                        result.prediction.isAttack
-                                            ? "Yes"
-                                            : "No"
-                                    }
-
-                                </td>
-
-                                <td>
-
-                                    {
-                                        formatLabel(
-                                            result.groundTruth
-                                                .attackType
-                                        )
-                                    }
-
-                                </td>
-
-                                <td
-                                    className={
-                                        result.attackTypeCorrect
-                                            ? "positive"
-                                            : "negative"
-                                    }
-                                >
-
-                                    {
-                                        formatLabel(
-                                            result.prediction
-                                                .attackType
-                                        )
-                                    }
-
-                                </td>
-
-                                <td>
-
-                                    {
-                                        formatLabel(
-                                            result.groundTruth
-                                                .severity
-                                        )
-                                    }
-
-                                </td>
-
-                                <td
-                                    className={
-                                        result.severityCorrect
-                                            ? "positive"
-                                            : "negative"
-                                    }
-                                >
-
-                                    {
-                                        formatLabel(
-                                            result.prediction
-                                                .severity
-                                        )
-                                    }
-
-                                </td>
-
-                                <td>
-
-                                    <span
-                                        className={
-                                            !result.correct &&
-                                            result.prediction
-                                                .confidence >= 0.8
-
-                                                ? "negative"
-
-                                                : ""
-                                        }
-                                    >
-
-                                        {
-                                            formatPercentage(
-                                                result.prediction
-                                                    .confidence
-                                            )
-                                        }
-
-                                    </span>
-
-                                </td>
-
-                                <td>
-
-                                    {
-                                        getUncertainty(
-                                            result.prediction
-                                                .confidence
-                                        )
-                                    }
-
-                                </td>
-
-                                <td>
-
-                                    {
-                                        formatPercentage(
-                                            result.score
-                                        )
-                                    }
-
-                                </td>
-
-                                <td>
-
-                                    <span
-                                        className={
-                                            result.correct
-
-                                                ? "result-badge correct"
-
-                                                : "result-badge incorrect"
-                                        }
-                                    >
-
-                                        {result.correct ? (
-
-                                            <CheckCircle size={15} />
-
-                                        ) : (
-
-                                            <XCircle size={15} />
-
-                                        )}
-
-                                        {
-                                            result.correct
-                                                ? "Correct"
-                                                : "Incorrect"
-                                        }
-
-                                    </span>
-
-                                </td>
-
-                            </tr>
-                        ))}
-
-                        {visibleResults.length === 0 && (
-
-                            <tr>
-
-                                <td
-                                    colSpan={11}
-                                    className="empty-table"
-                                >
-
-                                    No scenarios match
-                                    the selected filters.
-
-                                </td>
-
-                            </tr>
-                        )}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            {/* PAGINATION CONTROLS */}
-
-            <div className="pagination">
-
-                <span className="muted">
-
-                    {
-                        filteredResults.length === 0
-                            ? "0"
-                            : startIndex + 1
+                <td>
+                  <span
+                    className={
+                      !result.correct && result.prediction.confidence >= 0.8
+                        ? "negative"
+                        : ""
                     }
+                  >
+                    {formatPercentage(result.prediction.confidence)}
+                  </span>
+                </td>
 
-                    {"–"}
+                {/* UNCERTAINTY */}
 
-                    {
-                        Math.min(
-                            startIndex + PAGE_SIZE,
-                            filteredResults.length
-                        )
+                <td>{getUncertainty(result.prediction.confidence)}</td>
+
+                {/* EVALUATION SCORE */}
+
+                <td>{formatPercentage(result.score)}</td>
+
+                {/* PREDICTION RESULT */}
+
+                <td>
+                  <span
+                    className={
+                      result.correct
+                        ? "result-badge correct"
+                        : "result-badge incorrect"
                     }
+                  >
+                    {result.correct ? (
+                      <CheckCircle size={15} />
+                    ) : (
+                      <XCircle size={15} />
+                    )}
 
-                    {" of "}
+                    {result.correct ? "Correct" : "Incorrect"}
+                  </span>
+                </td>
+              </tr>
+            ))}
 
-                    {filteredResults.length}
+            {/* EMPTY FILTER RESULTS */}
 
-                    {" scenarios"}
-
-                </span>
-
-                <div className="pagination-controls">
-
-                    <button
-                        type="button"
-                        className="secondary-button"
-                        disabled={activePage <= 1}
-                        onClick={() =>
-                            setCurrentPage(
-                                activePage - 1
-                            )
-                        }
-                    >
-
-                        <ChevronLeft size={16} />
-
-                        Previous
-
-                    </button>
-
-                    <span>
-
-                        Page {activePage} of {totalPages}
-
-                    </span>
-
-                    <button
-                        type="button"
-                        className="secondary-button"
-                        disabled={
-                            activePage >= totalPages
-                        }
-                        onClick={() =>
-                            setCurrentPage(
-                                activePage + 1
-                            )
-                        }
-                    >
-
-                        Next
-
-                        <ChevronRight size={16} />
-
-                    </button>
-
-                </div>
-
-            </div>
-
-            {/* CONFIDENCE WARNING */}
-
-            {highConfidenceErrors > 0 && (
-
-                <div className="scenario-warning">
-
-                    <AlertTriangle size={20} />
-
-                    <div>
-
-                        <strong>
-
-                            High-Confidence Prediction Errors
-
-                        </strong>
-
-                        <p>
-
-                            {highConfidenceErrors}
-                            {" "}incorrect predictions
-                            received confidence scores
-                            of at least 80%.
-
-                            High confidence does not
-                            guarantee correctness.
-
-                        </p>
-
-                    </div>
-
-                </div>
+            {visibleResults.length === 0 && (
+              <tr>
+                <td colSpan={11} className="empty-table">
+                  No scenarios match the selected filters.
+                </td>
+              </tr>
             )}
+          </tbody>
+        </table>
+      </div>
 
-        </section>
-    );
+      {/* PAGINATION CONTROLS */}
+
+      <div className="pagination">
+        <span className="muted">
+          {filteredResults.length === 0 ? "0" : startIndex + 1}
+
+          {"–"}
+
+          {Math.min(startIndex + PAGE_SIZE, filteredResults.length)}
+
+          {" of "}
+
+          {filteredResults.length}
+
+          {" scenarios"}
+        </span>
+
+        <div className="pagination-controls">
+          {/* PREVIOUS PAGE */}
+
+          <button
+            type="button"
+            className="secondary-button"
+            disabled={activePage <= 1}
+            onClick={() => setCurrentPage(activePage - 1)}
+          >
+            <ChevronLeft size={16} />
+            Previous
+          </button>
+
+          {/* CURRENT PAGE */}
+
+          <span>
+            Page {activePage} of {totalPages}
+          </span>
+
+          {/* NEXT PAGE */}
+
+          <button
+            type="button"
+            className="secondary-button"
+            disabled={activePage >= totalPages}
+            onClick={() => setCurrentPage(activePage + 1)}
+          >
+            Next
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      </div>
+
+      {/* HIGH-CONFIDENCE ERROR WARNING */}
+
+      {highConfidenceErrors > 0 && (
+        <div className="scenario-warning">
+          <AlertTriangle size={20} />
+
+          <div>
+            <strong>High-Confidence Prediction Errors</strong>
+
+            <p>
+              {highConfidenceErrors} incorrect predictions received confidence
+              scores of at least 80%. High confidence does not guarantee
+              correctness.
+            </p>
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }
 
 export default ScenarioTable;
