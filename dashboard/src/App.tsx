@@ -31,6 +31,7 @@ import type {
 } from "./types/results";
 
 import ScenarioTable from "./components/ScenarioTable";
+import CategoryChart from "./components/CategoryChart";
 
 import "./App.css";
 
@@ -988,6 +989,13 @@ function App() {
                     </div>
 
                 </section>
+
+                {/* PERFORMANCE BY ATTACK CATEGORY */}
+
+                <CategoryChart
+                    key={experiment.experimentId}
+                    results={experiment.results}
+                />
 
                 {/* HUMAN OVERSIGHT */}
 
