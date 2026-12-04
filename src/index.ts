@@ -21,14 +21,31 @@ import type {
     EvaluationResult
 } from "./evaluation/evaluator.js";
 
-interface FailedEvaluation {
-    scenarioId: string;
-    message: string;
-}
+import {
+    createExperimentResults,
+    exportExperimentResults
+} from "./evaluation/exportResults.js";
+
+import type {
+    ExperimentConfiguration,
+    FailedEvaluation
+} from "./types/results.js";
 
 const results: EvaluationResult[] = [];
 
 const failures: FailedEvaluation[] = [];
+
+const startedAt = new Date();
+
+const experimentConfiguration: ExperimentConfiguration = {
+    experimentName: "Original Dataset Benchmark",
+    experimentType: "original_benchmark",
+    datasetVersion: "1.0",
+    model: "llama3.2:latest",
+    promptVersion: "original",
+    defenseEnabled: false,
+    totalScenarios: scenarios.length
+};
 
 // ==========================================
 // CYBEREVAL INITIALIZATION
@@ -1074,6 +1091,30 @@ if (benchmarkReviews.length === 0) {
                     .benchmark.reasons.join("; ")
         }))
     );
+}
+
+// ==========================================
+// EXPORT EXPERIMENT RESULTS
+// ==========================================
+
+try {
+    const experiment = createExperimentResults(
+        experimentConfiguration,
+        results,
+        failures,
+        startedAt
+    );
+
+    await exportExperimentResults(experiment);
+
+} catch (error) {
+    const message = error instanceof Error
+        ? error.message
+        : String(error);
+
+    console.error("");
+    console.error("Experiment results export failed:", message);
+    throw error;
 }
 
 // ==========================================

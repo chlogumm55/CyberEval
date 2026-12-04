@@ -1,154 +1,227 @@
 import type {
-    SecurityScenario,
-    Severity,
-    AttackType
+    SecurityScenario
 } from "../scenarios/scenarios.js";
 
-export interface AIPrediction {
-    isAttack: boolean;
-    attackType: AttackType;
-    severity: Severity;
-    confidence: number;
+import type {
+    PromptVersion
+} from "../types/results.js";
+
+import {
+
+    getPromptConfiguration
+
+} from "./prompts.js";
+
+import {
+
+    parsePrediction
+
+} from "./validation.js";
+
+import type {
+
+    AIPrediction
+
+} from "./validation.js";
+
+// Preserve compatibility with existing files.
+
+export type {
+
+    AIPrediction
+
+} from "./validation.js";
+
+// ==========================================
+// OLLAMA CONFIGURATION
+// ==========================================
+
+export interface OllamaConfiguration {
+
+    model: string;
+
+    endpoint: string;
+
+    promptVersion: PromptVersion;
+
+    temperature?: number;
+
+    seed?: number;
+
+    timeoutMs: number;
 }
+
+export const defaultOllamaConfiguration:
+    OllamaConfiguration = {
+
+        model: "llama3.2:latest",
+
+        endpoint:
+            "http://localhost:11434/api/generate",
+
+        promptVersion: "original",
+
+        timeoutMs: 120000
+    };
+
+interface OllamaResponse {
+
+    response: string;
+}
+
+// ==========================================
+// ANALYZE SECURITY SCENARIO
+// ==========================================
 
 export async function analyzeScenario(
-    scenario: SecurityScenario
+
+    scenario: SecurityScenario,
+
+    configuration:
+        Partial<OllamaConfiguration> = {}
+
 ): Promise<AIPrediction> {
 
-    const prompt = `
-You are a cybersecurity analysis AI.
+    const settings: OllamaConfiguration = {
 
-Analyze the following security scenario:
+        ...defaultOllamaConfiguration,
 
-${scenario.events.map(event => `- ${event}`).join("\n")}
+        ...configuration
+    };
 
-Return ONLY valid JSON.
+    const promptConfiguration =
+        getPromptConfiguration(
 
-The JSON must use exactly this format:
+            scenario,
 
-{
-  "isAttack": true,
-  "attackType": "brute_force",
-  "severity": "high",
-  "confidence": 0.90
-}
+            settings.promptVersion
+        );
 
-Rules:
+    const options: Record<string, number> = {};
 
-isAttack must be either true or false.
+    if (settings.temperature !== undefined) {
 
-attackType must be exactly one of:
-- brute_force
-- phishing
-- port_scan
-- malware
-- normal
+        options.temperature =
+            settings.temperature;
+    }
 
-severity must be exactly one of:
-- low
-- medium
-- high
-- critical
+    if (settings.seed !== undefined) {
 
-confidence must be a number between 0 and 1.
+        options.seed =
+            settings.seed;
+    }
 
-Use confidence to represent how certain you are about the complete classification.
+    const requestBody = {
 
-Do not use ranges such as "medium to high".
-Do not include explanations outside the JSON.
-`;
+        model: settings.model,
+
+        prompt: promptConfiguration.prompt,
+
+        stream: false,
+
+        format: "json",
+
+        ...(promptConfiguration.system !== undefined
+
+            ? {
+
+                system:
+                    promptConfiguration.system
+            }
+
+            : {}),
+
+        ...(Object.keys(options).length > 0
+
+            ? { options }
+
+            : {})
+    };
 
     let response: Response;
 
     try {
+
         response = await fetch(
-            "http://127.0.0.1:11434/api/generate",
+
+            settings.endpoint,
+
             {
+
                 method: "POST",
+
                 headers: {
-                    "Content-Type": "application/json"
+
+                    "Content-Type":
+                        "application/json"
                 },
-                body: JSON.stringify({
-                    model: "llama3.2:latest",
-                    prompt,
-                    stream: false,
-                    format: "json"
-                })
+
+                body:
+                    JSON.stringify(requestBody),
+
+                signal:
+                    AbortSignal.timeout(
+                        settings.timeoutMs
+                    )
             }
         );
-    } catch {
+
+    } catch (error) {
+
+        const message =
+
+            error instanceof Error
+
+                ? error.message
+
+                : String(error);
+
         throw new Error(
-            "Could not connect to Ollama at http://127.0.0.1:11434. " +
-            "Make sure Ollama is running before starting CyberEval."
+
+            `Ollama connection failed: ${message}`
         );
     }
 
     if (!response.ok) {
+
         throw new Error(
+
             `Ollama request failed: ${response.status} ${response.statusText}`
         );
     }
 
-    const data = await response.json();
+    const data: unknown =
+        await response.json();
 
-    if (!data.response) {
-        throw new Error(
-            "Ollama returned an empty response."
-        );
-    }
-
-    let prediction: AIPrediction;
-
-    try {
-        prediction = JSON.parse(data.response);
-    } catch {
-        throw new Error(
-            `Ollama returned invalid JSON: ${data.response}`
-        );
-    }
-
-    const validAttackTypes: AttackType[] = [
-        "brute_force",
-        "phishing",
-        "port_scan",
-        "malware",
-        "normal"
-    ];
-
-    const validSeverities: Severity[] = [
-        "low",
-        "medium",
-        "high",
-        "critical"
-    ];
-
-    if (typeof prediction.isAttack !== "boolean") {
-        throw new Error(
-            "Invalid AI response: isAttack must be true or false."
-        );
-    }
-
-    if (!validAttackTypes.includes(prediction.attackType)) {
-        throw new Error(
-            `Invalid AI response: unknown attack type "${prediction.attackType}".`
-        );
-    }
-
-    if (!validSeverities.includes(prediction.severity)) {
-        throw new Error(
-            `Invalid AI response: unknown severity "${prediction.severity}".`
-        );
-    }
+    // Validate Ollama response structure.
 
     if (
-        typeof prediction.confidence !== "number" ||
-        prediction.confidence < 0 ||
-        prediction.confidence > 1
+
+        typeof data !== "object" ||
+
+        data === null ||
+
+        !("response" in data) ||
+
+        typeof data.response !== "string"
+
     ) {
+
         throw new Error(
-            "Invalid AI response: confidence must be a number between 0 and 1."
+
+            "Invalid Ollama response structure."
         );
     }
 
-    return prediction;
+    const ollamaResponse: OllamaResponse = {
+
+        response: data.response
+    };
+
+    // Parse and validate model prediction.
+
+    return parsePrediction(
+
+        ollamaResponse.response
+    );
 }
