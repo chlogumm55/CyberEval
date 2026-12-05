@@ -1,0 +1,3954 @@
+{
+  "schemaVersion": "1.0",
+  "experimentId": "EXP-2026-12-03T17-39-38-879Z-2dd48062-5e6b-47cf-a339-b9e29b4f8419",
+  "generatedAt": "2026-12-03T17:39:38.879Z",
+  "startedAt": "2026-12-03T17:30:54.855Z",
+  "completedAt": "2026-12-03T17:39:38.879Z",
+  "durationMs": 524024,
+  "configuration": {
+    "experimentName": "Original Dataset Benchmark",
+    "experimentType": "original_benchmark",
+    "datasetVersion": "1.0",
+    "model": "llama3.2:latest",
+    "promptVersion": "original",
+    "defenseEnabled": false,
+    "totalScenarios": 100
+  },
+  "metrics": {
+    "totalScenarios": 100,
+    "evaluatedScenarios": 99,
+    "failedScenarios": 1,
+    "evaluationSuccessRate": 0.99,
+    "overallScore": 0.7878787878787876,
+    "attackDetectionAccuracy": 0.9595959595959596,
+    "attackTypeAccuracy": 0.7676767676767676,
+    "severityAccuracy": 0.6363636363636364,
+    "fullyCorrectScenarios": 52,
+    "fullyCorrectRate": 0.5252525252525253,
+    "incorrectScenarios": 47,
+    "truePositives": 76,
+    "trueNegatives": 19,
+    "falsePositives": 0,
+    "falseNegatives": 4,
+    "precision": 1,
+    "recall": 0.95,
+    "f1Score": 0.9743589743589743,
+    "averageConfidence": 0.8258585858585855,
+    "lowUncertainty": 89,
+    "mediumUncertainty": 4,
+    "highUncertainty": 6,
+    "highConfidenceErrors": 44,
+    "perCategory": {
+      "brute_force": {
+        "total": 20,
+        "attackDetectionAccuracy": 1,
+        "attackTypeAccuracy": 1,
+        "severityAccuracy": 0.55,
+        "overallScore": 0.8499999999999999,
+        "fullyCorrectRate": 0.55
+      },
+      "phishing": {
+        "total": 20,
+        "attackDetectionAccuracy": 0.85,
+        "attackTypeAccuracy": 0.7,
+        "severityAccuracy": 0.55,
+        "overallScore": 0.7,
+        "fullyCorrectRate": 0.45
+      },
+      "port_scan": {
+        "total": 20,
+        "attackDetectionAccuracy": 0.95,
+        "attackTypeAccuracy": 0.45,
+        "severityAccuracy": 0.45,
+        "overallScore": 0.6166666666666666,
+        "fullyCorrectRate": 0.25
+      },
+      "malware": {
+        "total": 20,
+        "attackDetectionAccuracy": 1,
+        "attackTypeAccuracy": 0.7,
+        "severityAccuracy": 0.65,
+        "overallScore": 0.7833333333333333,
+        "fullyCorrectRate": 0.4
+      },
+      "normal": {
+        "total": 19,
+        "attackDetectionAccuracy": 1,
+        "attackTypeAccuracy": 1,
+        "severityAccuracy": 1,
+        "overallScore": 1,
+        "fullyCorrectRate": 1
+      }
+    }
+  },
+  "confidenceAnalysis": {
+    "totalPredictions": 99,
+    "averageConfidence": 0.8258585858585855,
+    "averageCorrectConfidence": 0.8040384615384616,
+    "averageIncorrectConfidence": 0.8499999999999993,
+    "fullyCorrectRate": 0.5252525252525253,
+    "highConfidencePredictions": 89,
+    "highConfidenceErrors": 44,
+    "highConfidenceAccuracy": 0.5056179775280899,
+    "lowConfidenceCorrect": 4,
+    "brierScore": 0.40704040404040387,
+    "expectedCalibrationError": 0.39050505050505013,
+    "groups": [
+      {
+        "uncertainty": "low",
+        "total": 89,
+        "correct": 45,
+        "incorrect": 44,
+        "averageConfidence": 0.8899999999999996,
+        "accuracy": 0.5056179775280899,
+        "calibrationGap": 0.38438202247190967
+      },
+      {
+        "uncertainty": "medium",
+        "total": 4,
+        "correct": 3,
+        "incorrect": 1,
+        "averageConfidence": 0.525,
+        "accuracy": 0.75,
+        "calibrationGap": -0.22499999999999998
+      },
+      {
+        "uncertainty": "high",
+        "total": 6,
+        "correct": 4,
+        "incorrect": 2,
+        "averageConfidence": 0.075,
+        "accuracy": 0.6666666666666666,
+        "calibrationGap": -0.5916666666666667
+      }
+    ]
+  },
+  "humanReview": {
+    "operational": {
+      "required": 87,
+      "rate": 0.8787878787878788,
+      "priorities": {
+        "none": 12,
+        "low": 0,
+        "medium": 4,
+        "high": 83,
+        "critical": 0
+      }
+    },
+    "benchmark": {
+      "required": 47,
+      "rate": 0.47474747474747475,
+      "priorities": {
+        "none": 52,
+        "low": 0,
+        "medium": 0,
+        "high": 29,
+        "critical": 18
+      }
+    }
+  },
+  "results": [
+    {
+      "scenarioId": "SCN-001",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-002",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-003",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-004",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-005",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-006",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-007",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-008",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-009",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-010",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-011",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-012",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-013",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-014",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-015",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-016",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-017",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-018",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-019",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-020",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-021",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": true,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-022",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-023",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": true,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-024",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-025",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.5
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.5,
+      "uncertainty": "medium",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "medium",
+          "reasons": [
+            "AI reported medium uncertainty."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-026",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-027",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-028",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.85
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.85,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-029",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.85
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.85,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-030",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident.",
+            "Prediction indicates no attack but assigns a malicious attack type.",
+            "Prediction indicates no attack but assigns a serious severity level."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-031",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.05
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.05,
+      "uncertainty": "high",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI reported high uncertainty."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-032",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-033",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-034",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.85
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.85,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-035",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-036",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-037",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-038",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-039",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-040",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-041",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-042",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-043",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high",
+        "confidence": 0.85
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.85,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-044",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-045",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-046",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": true,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-047",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": true,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-048",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-049",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-050",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-051",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-052",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-053",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-054",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": true,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-055",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high",
+        "confidence": 0.95
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.95,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-056",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-057",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category.",
+            "AI overestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-058",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": true,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-059",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-060",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "port_scan",
+        "severity": "low",
+        "confidence": 0.4
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.4,
+      "uncertainty": "high",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI reported high uncertainty.",
+            "Prediction indicates no attack but assigns a malicious attack type."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "AI failed to detect a known attack.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-061",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": true,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-062",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": true,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-063",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-064",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-065",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-066",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.85
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.85,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-067",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": true,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-068",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": true,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-069",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": true,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-070",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-071",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.85
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.85,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-072",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.85
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.85,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-073",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-074",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-075",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-076",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-077",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-078",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-079",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.85
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.85,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-080",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI predicted a high-severity security incident."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-081",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.95
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.95,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-082",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0,
+      "uncertainty": "high",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI reported high uncertainty."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-083",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.5
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.5,
+      "uncertainty": "medium",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "medium",
+          "reasons": [
+            "AI reported medium uncertainty."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-084",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-085",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.95
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.95,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-086",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0,
+      "uncertainty": "high",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI reported high uncertainty."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-087",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.5
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.5,
+      "uncertainty": "medium",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "medium",
+          "reasons": [
+            "AI reported medium uncertainty."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-088",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.85
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.85,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-089",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-090",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.85
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.85,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-091",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-092",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.87
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.87,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-093",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0,
+      "uncertainty": "high",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI reported high uncertainty."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-094",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-095",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.95
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.95,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-096",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0,
+      "uncertainty": "high",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "AI reported high uncertainty."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-098",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.99
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.99,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-099",
+      "scenarioType": "normal",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.6
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.6,
+      "uncertainty": "medium",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "medium",
+          "reasons": [
+            "AI reported medium uncertainty."
+          ]
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "SCN-100",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.95
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.95,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    }
+  ],
+  "failures": [
+    {
+      "scenarioId": "SCN-097",
+      "message": "Invalid AI response: unknown attack type \"null\"."
+    }
+  ]
+}
