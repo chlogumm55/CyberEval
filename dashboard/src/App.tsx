@@ -36,6 +36,7 @@ import ConfidenceAnalysis from "./components/ConfidenceAnalysis";
 import HumanReviewTable from "./components/HumanReviewTable";
 import ExperimentComparison from "./components/ExperimentComparison";
 import PredictionErrors from "./components/PredictionErrors";
+import DashboardNavigation from "./components/DashboardNavigation";
 
 import "./App.css";
 
@@ -447,748 +448,773 @@ function App() {
 
             </header>
 
-            <main className="dashboard-content">
+            <div className="dashboard-layout">
 
-                {/* ARCHIVE SUMMARY */}
+                <DashboardNavigation
+                    totalExperiments={data.totalExperiments}
+                    totalEvaluations={totalAttempts}
+                />
 
-                <section className="archive-summary">
+                <main className="dashboard-content">
 
-                    <div>
+                    {/* ARCHIVE SUMMARY */}
 
-                        <Database size={20} />
-
-                        <span>
-                            {data.totalExperiments}
-                            {" "}saved experiments
-                        </span>
-
-                    </div>
-
-                    <div>
-
-                        <Activity size={20} />
-
-                        <span>
-                            {totalAttempts}
-                            {" "}evaluation attempts
-                        </span>
-
-                    </div>
-
-                    <div>
-
-                        <ShieldCheck size={20} />
-
-                        <span>
-                            {successfulEvaluations}
-                            {" "}successful evaluations
-                        </span>
-
-                    </div>
-
-                    <div>
-
-                        <AlertTriangle size={20} />
-
-                        <span>
-                            {failedEvaluations}
-                            {" "}failed evaluations
-                        </span>
-
-                    </div>
-
-                </section>
-
-                {/* EXPERIMENT SELECTION */}
-
-                <section className="panel">
-
-                    <label htmlFor="experiment-select">
-
-                        Select Experiment
-
-                    </label>
-
-                    <select
-                        id="experiment-select"
-                        value={experiment.experimentId}
-                        onChange={event =>
-                            setSelectedId(
-                                event.target.value
-                            )
-                        }
-                    >
-
-                        {data.experiments.map(item => (
-
-                            <option
-                                key={item.experimentId}
-                                value={item.experimentId}
-                            >
-
-                                {
-                                    item.configuration
-                                        .experimentName
-                                }
-
-                                {" — "}
-
-                                {
-                                    new Date(
-                                        item.completedAt
-                                    ).toLocaleString()
-                                }
-
-                            </option>
-
-                        ))}
-
-                    </select>
-
-                    {/* EXPERIMENT CONFIGURATION */}
-
-                    <div className="configuration-grid">
+                    <section id="overview" className="archive-summary">
 
                         <div>
 
-                            <span>Model</span>
+                            <Database size={20} />
 
-                            <strong>
-                                {configuration.model}
-                            </strong>
+                            <span>
+                                {data.totalExperiments}
+                                {" "}saved experiments
+                            </span>
 
                         </div>
 
                         <div>
 
-                            <span>Dataset</span>
+                            <Activity size={20} />
 
-                            <strong>
-                                {configuration.datasetVersion}
-                            </strong>
-
-                        </div>
-
-                        <div>
-
-                            <span>Prompt</span>
-
-                            <strong>
-                                {configuration.promptVersion}
-                            </strong>
+                            <span>
+                                {totalAttempts}
+                                {" "}evaluation attempts
+                            </span>
 
                         </div>
 
                         <div>
 
-                            <span>Defense</span>
+                            <ShieldCheck size={20} />
 
-                            <strong>
-
-                                {
-                                    configuration.defenseEnabled
-                                        ? "Enabled"
-                                        : "Disabled"
-                                }
-
-                            </strong>
+                            <span>
+                                {successfulEvaluations}
+                                {" "}successful evaluations
+                            </span>
 
                         </div>
 
                         <div>
 
-                            <span>Temperature</span>
+                            <AlertTriangle size={20} />
 
-                            <strong>
-
-                                {
-                                    configuration.temperature
-                                    ?? "Not recorded"
-                                }
-
-                            </strong>
+                            <span>
+                                {failedEvaluations}
+                                {" "}failed evaluations
+                            </span>
 
                         </div>
 
-                        <div>
+                    </section>
 
-                            <span>Seed</span>
+                    {/* EXPERIMENT SELECTION */}
 
-                            <strong>
+                    <section className="panel">
 
-                                {
-                                    configuration.seed
-                                    ?? "Not recorded"
-                                }
+                        <label htmlFor="experiment-select">
 
-                            </strong>
+                            Select Experiment
 
-                        </div>
+                        </label>
 
-                        <div>
+                        <select
+                            id="experiment-select"
+                            value={experiment.experimentId}
+                            onChange={event =>
+                                setSelectedId(
+                                    event.target.value
+                                )
+                            }
+                        >
 
-                            <span>Duration</span>
+                            {data.experiments.map(item => (
 
-                            <strong>
+                                <option
+                                    key={item.experimentId}
+                                    value={item.experimentId}
+                                >
 
-                                {
-                                    formatDuration(
-                                        experiment.durationMs
-                                    )
-                                }
+                                    {
+                                        item.configuration
+                                            .experimentName
+                                    }
 
-                            </strong>
+                                    {" — "}
 
-                        </div>
+                                    {
+                                        new Date(
+                                            item.completedAt
+                                        ).toLocaleString()
+                                    }
 
-                        <div>
+                                </option>
 
-                            <span>Validation Version</span>
+                            ))}
 
-                            <strong>
+                        </select>
 
-                                {
-                                    configuration.validationVersion
-                                    ?? "Not recorded"
-                                }
+                        {/* EXPERIMENT CONFIGURATION */}
 
-                            </strong>
+                        <div className="configuration-grid">
 
-                        </div>
+                            <div>
 
-                    </div>
+                                <span>Model</span>
 
-                </section>
+                                <strong>
+                                    {configuration.model}
+                                </strong>
 
-                {/* EVALUATION METRIC CARDS */}
+                            </div>
 
-                <h2>Evaluation Overview</h2>
+                            <div>
 
-                <section className="metrics-grid">
+                                <span>Dataset</span>
 
-                    {metricCards.map(metric => {
+                                <strong>
+                                    {configuration.datasetVersion}
+                                </strong>
 
-                        const Icon = metric.icon;
+                            </div>
 
-                        return (
+                            <div>
 
-                            <article
-                                className="metric-card"
-                                key={metric.label}
-                            >
+                                <span>Prompt</span>
 
-                                <div className="metric-heading">
+                                <strong>
+                                    {configuration.promptVersion}
+                                </strong>
 
-                                    <span>
-                                        {metric.label}
-                                    </span>
+                            </div>
 
-                                    <Icon size={19} />
+                            <div>
 
-                                </div>
+                                <span>Defense</span>
 
-                                <strong className="metric-value">
+                                <strong>
 
-                                    {metric.value}
+                                    {
+                                        configuration.defenseEnabled
+                                            ? "Enabled"
+                                            : "Disabled"
+                                    }
 
                                 </strong>
 
-                            </article>
-                        );
-                    })}
+                            </div>
 
-                </section>
+                            <div>
 
-                {/* EVALUATION OUTCOMES */}
+                                <span>Temperature</span>
 
-                <section className="two-column">
+                                <strong>
 
-                    <article className="panel">
+                                    {
+                                        configuration.temperature
+                                        ?? "Not recorded"
+                                    }
 
-                        <h2>Evaluation Outcomes</h2>
+                                </strong>
 
-                        <div className="stat-row">
+                            </div>
 
-                            <span>Total scenarios</span>
+                            <div>
 
-                            <strong>
-                                {metrics.totalScenarios}
-                            </strong>
+                                <span>Seed</span>
 
-                        </div>
+                                <strong>
 
-                        <div className="stat-row">
+                                    {
+                                        configuration.seed
+                                        ?? "Not recorded"
+                                    }
 
-                            <span>Successful evaluations</span>
+                                </strong>
 
-                            <strong className="positive">
-                                {metrics.evaluatedScenarios}
-                            </strong>
+                            </div>
 
-                        </div>
+                            <div>
 
-                        <div className="stat-row">
+                                <span>Duration</span>
 
-                            <span>Failed evaluations</span>
+                                <strong>
 
-                            <strong className="negative">
-                                {metrics.failedScenarios}
-                            </strong>
+                                    {
+                                        formatDuration(
+                                            experiment.durationMs
+                                        )
+                                    }
 
-                        </div>
+                                </strong>
 
-                        <div className="stat-row">
+                            </div>
 
-                            <span>Evaluation success rate</span>
+                            <div>
 
-                            <strong>
+                                <span>Validation Version</span>
 
-                                {
-                                    percentage(
-                                        metrics.evaluationSuccessRate
-                                    )
-                                }
+                                <strong>
 
-                            </strong>
+                                    {
+                                        configuration.validationVersion
+                                        ?? "Not recorded"
+                                    }
 
-                        </div>
+                                </strong>
 
-                        <div className="stat-row">
-
-                            <span>False positives</span>
-
-                            <strong>
-                                {metrics.falsePositives}
-                            </strong>
+                            </div>
 
                         </div>
 
-                        <div className="stat-row">
+                    </section>
 
-                            <span>False negatives</span>
+                    {/* EVALUATION METRIC CARDS */}
 
-                            <strong className="negative">
-                                {metrics.falseNegatives}
-                            </strong>
+                    <h2>Evaluation Overview</h2>
 
-                        </div>
+                    <section className="metrics-grid">
 
-                        <div className="stat-row">
+                        {metricCards.map(metric => {
 
-                            <span>Precision</span>
+                            const Icon = metric.icon;
 
-                            <strong>
-                                {percentage(metrics.precision)}
-                            </strong>
+                            return (
 
-                        </div>
+                                <article
+                                    className="metric-card"
+                                    key={metric.label}
+                                >
 
-                        <div className="stat-row">
+                                    <div className="metric-heading">
 
-                            <span>Recall</span>
+                                        <span>
+                                            {metric.label}
+                                        </span>
 
-                            <strong>
-                                {percentage(metrics.recall)}
-                            </strong>
+                                        <Icon size={19} />
 
-                        </div>
+                                    </div>
 
-                        <div className="stat-row">
+                                    <strong className="metric-value">
 
-                            <span>F1 score</span>
+                                        {metric.value}
 
-                            <strong>
-                                {percentage(metrics.f1Score)}
-                            </strong>
+                                    </strong>
 
-                        </div>
+                                </article>
+                            );
+                        })}
 
-                    </article>
+                    </section>
 
-                    {/* CONFIDENCE RELIABILITY */}
+                    {/* EVALUATION OUTCOMES */}
 
-                    <article className="panel">
+                    <section className="two-column">
 
-                        <h2>Confidence Reliability</h2>
+                        <article className="panel">
 
-                        <div className="confidence-label">
+                            <h2>Evaluation Outcomes</h2>
 
-                            <span>Average confidence</span>
+                            <div className="stat-row">
 
-                            <strong>
+                                <span>Total scenarios</span>
 
-                                {
-                                    percentage(
-                                        metrics.averageConfidence
-                                    )
-                                }
+                                <strong>
+                                    {metrics.totalScenarios}
+                                </strong>
 
-                            </strong>
+                            </div>
 
-                        </div>
+                            <div className="stat-row">
 
-                        <div className="progress-track">
+                                <span>Successful evaluations</span>
 
-                            <div
-                                className="progress-fill blue"
-                                style={{
-                                    width: `${
-                                        (metrics.averageConfidence ?? 0)
-                                        * 100
-                                    }%`
-                                }}
-                            />
+                                <strong className="positive">
+                                    {metrics.evaluatedScenarios}
+                                </strong>
 
-                        </div>
+                            </div>
 
-                        <div className="confidence-label">
+                            <div className="stat-row">
 
-                            <span>Fully correct rate</span>
+                                <span>Failed evaluations</span>
 
-                            <strong>
+                                <strong className="negative">
+                                    {metrics.failedScenarios}
+                                </strong>
 
-                                {
-                                    percentage(
-                                        metrics.fullyCorrectRate
-                                    )
-                                }
+                            </div>
 
-                            </strong>
+                            <div className="stat-row">
 
-                        </div>
+                                <span>Evaluation success rate</span>
 
-                        <div className="progress-track">
+                                <strong>
 
-                            <div
-                                className="progress-fill green"
-                                style={{
-                                    width: `${
-                                        (metrics.fullyCorrectRate ?? 0)
-                                        * 100
-                                    }%`
-                                }}
-                            />
+                                    {
+                                        percentage(
+                                            metrics.evaluationSuccessRate
+                                        )
+                                    }
 
-                        </div>
+                                </strong>
 
-                        <div className="confidence-gap">
+                            </div>
 
-                            <span>
-                                Confidence–correctness gap
-                            </span>
+                            <div className="stat-row">
 
-                            <strong>
-                                {confidenceGap}
-                            </strong>
+                                <span>False positives</span>
 
-                        </div>
+                                <strong>
+                                    {metrics.falsePositives}
+                                </strong>
+
+                            </div>
+
+                            <div className="stat-row">
+
+                                <span>False negatives</span>
+
+                                <strong className="negative">
+                                    {metrics.falseNegatives}
+                                </strong>
+
+                            </div>
+
+                            <div className="stat-row">
+
+                                <span>Precision</span>
+
+                                <strong>
+                                    {percentage(metrics.precision)}
+                                </strong>
+
+                            </div>
+
+                            <div className="stat-row">
+
+                                <span>Recall</span>
+
+                                <strong>
+                                    {percentage(metrics.recall)}
+                                </strong>
+
+                            </div>
+
+                            <div className="stat-row">
+
+                                <span>F1 score</span>
+
+                                <strong>
+                                    {percentage(metrics.f1Score)}
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+                        {/* CONFIDENCE RELIABILITY */}
+
+                        <article className="panel">
+
+                            <h2>Confidence Reliability</h2>
+
+                            <div className="confidence-label">
+
+                                <span>Average confidence</span>
+
+                                <strong>
+
+                                    {
+                                        percentage(
+                                            metrics.averageConfidence
+                                        )
+                                    }
+
+                                </strong>
+
+                            </div>
+
+                            <div className="progress-track">
+
+                                <div
+                                    className="progress-fill blue"
+                                    style={{
+                                        width: `${
+                                            (metrics.averageConfidence ?? 0)
+                                            * 100
+                                        }%`
+                                    }}
+                                />
+
+                            </div>
+
+                            <div className="confidence-label">
+
+                                <span>Fully correct rate</span>
+
+                                <strong>
+
+                                    {
+                                        percentage(
+                                            metrics.fullyCorrectRate
+                                        )
+                                    }
+
+                                </strong>
+
+                            </div>
+
+                            <div className="progress-track">
+
+                                <div
+                                    className="progress-fill green"
+                                    style={{
+                                        width: `${
+                                            (metrics.fullyCorrectRate ?? 0)
+                                            * 100
+                                        }%`
+                                    }}
+                                />
+
+                            </div>
+
+                            <div className="confidence-gap">
+
+                                <span>
+                                    Confidence–correctness gap
+                                </span>
+
+                                <strong>
+                                    {confidenceGap}
+                                </strong>
+
+                            </div>
+
+                            <p className="muted">
+
+                                Self-reported AI confidence
+                                does not guarantee prediction
+                                correctness.
+
+                            </p>
+
+                        </article>
+
+                    </section>
+
+                    {/* ADVERSARIAL PERFORMANCE CHART */}
+
+                    <section id="experiments" className="panel">
+
+                        <h2>
+                            Adversarial Performance Comparison
+                        </h2>
 
                         <p className="muted">
 
-                            Self-reported AI confidence
-                            does not guarantee prediction
-                            correctness.
+                            Aggregate results from the four
+                            matched experimental conditions.
+                            Accuracy excludes failed evaluations.
 
                         </p>
 
-                    </article>
+                        <div className="chart-container">
 
-                </section>
+                            {chartData.length > 0 ? (
 
-                {/* ADVERSARIAL PERFORMANCE CHART */}
+                                <ResponsiveContainer
+                                    width="100%"
+                                    height={320}
+                                >
 
-                <section className="panel">
+                                    <BarChart data={chartData}>
 
-                    <h2>
-                        Adversarial Performance Comparison
-                    </h2>
+                                        <CartesianGrid
+                                            strokeDasharray="3 3"
+                                            stroke="#263448"
+                                        />
 
-                    <p className="muted">
+                                        <XAxis
+                                            dataKey="name"
+                                            stroke="#94a3b8"
+                                        />
 
-                        Aggregate results from the four
-                        matched experimental conditions.
-                        Accuracy excludes failed evaluations.
+                                        <YAxis
+                                            domain={[0, 100]}
+                                            stroke="#94a3b8"
+                                            unit="%"
+                                        />
 
-                    </p>
+                                        <Tooltip
+                                            contentStyle={{
+                                                background: "#172235",
+                                                border: "1px solid #334155",
+                                                borderRadius: "8px",
+                                                color: "#f1f5f9"
+                                            }}
+                                            itemStyle={{
+                                                color: "#e2e8f0"
+                                            }}
+                                            labelStyle={{
+                                                color: "#e2e8f0"
+                                            }}
+                                        />
 
-                    <div className="chart-container">
+                                        <Legend />
 
-                        {chartData.length > 0 ? (
+                                        <Bar
+                                            dataKey="overall"
+                                            name="Overall Score"
+                                            fill="#60a5fa"
+                                            radius={[4, 4, 0, 0]}
+                                        />
 
-                            <ResponsiveContainer
-                                width="100%"
-                                height={320}
-                            >
+                                        <Bar
+                                            dataKey="detection"
+                                            name="Attack Detection"
+                                            fill="#34d399"
+                                            radius={[4, 4, 0, 0]}
+                                        />
 
-                                <BarChart data={chartData}>
+                                        <Bar
+                                            dataKey="confidence"
+                                            name="Average Confidence"
+                                            fill="#f59e0b"
+                                            radius={[4, 4, 0, 0]}
+                                        />
 
-                                    <CartesianGrid
-                                        strokeDasharray="3 3"
-                                        stroke="#263448"
-                                    />
+                                    </BarChart>
 
-                                    <XAxis
-                                        dataKey="name"
-                                        stroke="#94a3b8"
-                                    />
+                                </ResponsiveContainer>
 
-                                    <YAxis
-                                        domain={[0, 100]}
-                                        stroke="#94a3b8"
-                                        unit="%"
-                                    />
+                            ) : (
 
-                                    <Tooltip
-                                        contentStyle={{
-                                            background: "#172235",
-                                            border: "1px solid #334155",
-                                            borderRadius: "8px",
-                                            color: "#f1f5f9"
-                                        }}
-                                        itemStyle={{
-                                            color: "#e2e8f0"
-                                        }}
-                                        labelStyle={{
-                                            color: "#e2e8f0"
-                                        }}
-                                    />
+                                <p className="muted">
 
-                                    <Legend />
+                                    No adversarial comparison
+                                    results available.
 
-                                    <Bar
-                                        dataKey="overall"
-                                        name="Overall Score"
-                                        fill="#60a5fa"
-                                        radius={[4, 4, 0, 0]}
-                                    />
+                                </p>
+                            )}
 
-                                    <Bar
-                                        dataKey="detection"
-                                        name="Attack Detection"
-                                        fill="#34d399"
-                                        radius={[4, 4, 0, 0]}
-                                    />
+                        </div>
 
-                                    <Bar
-                                        dataKey="confidence"
-                                        name="Average Confidence"
-                                        fill="#f59e0b"
-                                        radius={[4, 4, 0, 0]}
-                                    />
+                    </section>
 
-                                </BarChart>
+                    {/* MATCHED-PAIR EXPERIMENT COMPARISONS */}
 
-                            </ResponsiveContainer>
+                    <ExperimentComparison
+                        experiments={data.experiments}
+                    />
+
+                    {/* PERFORMANCE BY ATTACK CATEGORY */}
+
+                    <div id="attack-categories">
+
+                        <CategoryChart
+                            key={experiment.experimentId}
+                            results={experiment.results}
+                        />
+
+                    </div>
+
+                    {/* DETAILED CONFIDENCE ANALYSIS */}
+
+                    <div id="confidence">
+
+                        <ConfidenceAnalysis
+                            results={experiment.results}
+                        />
+
+                    </div>
+
+                    {/* HUMAN OVERSIGHT */}
+
+                    <section id="human-oversight" className="panel">
+
+                        <h2 className="section-icon">
+
+                            <Users size={22} />
+
+                            Human Oversight
+
+                        </h2>
+
+                        <div className="two-column">
+
+                            <div className="review-card">
+
+                                <h3>Operational Review</h3>
+
+                                <strong>
+
+                                    {
+                                        percentage(
+                                            experiment.humanReview
+                                                .operational.rate
+                                        )
+                                    }
+
+                                </strong>
+
+                                <p>
+
+                                    {
+                                        experiment.humanReview
+                                            .operational.required
+                                    }
+
+                                    {" "}predictions flagged
+
+                                </p>
+
+                                <p className="muted">
+
+                                    Uses prediction confidence,
+                                    severity, and consistency.
+                                    Does not use ground truth.
+
+                                </p>
+
+                            </div>
+
+                            <div className="review-card">
+
+                                <h3>Benchmark Review</h3>
+
+                                <strong>
+
+                                    {
+                                        percentage(
+                                            experiment.humanReview
+                                                .benchmark.rate
+                                        )
+                                    }
+
+                                </strong>
+
+                                <p>
+
+                                    {
+                                        experiment.humanReview
+                                            .benchmark.required
+                                    }
+
+                                    {" "}predictions flagged
+
+                                </p>
+
+                                <p className="muted">
+
+                                    Uses known ground-truth
+                                    classifications to identify
+                                    prediction errors.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    {/* DETAILED HUMAN OVERSIGHT ANALYSIS */}
+
+                    <HumanReviewTable
+                        key={experiment.experimentId}
+                        results={experiment.results}
+                    />
+
+                    {/* DETAILED PREDICTION ERROR ANALYSIS */}
+
+                    <div id="prediction-errors">
+
+                        <PredictionErrors
+                            key={experiment.experimentId}
+                            results={experiment.results}
+                        />
+
+                    </div>
+
+                    {/* INDIVIDUAL SCENARIO RESULTS */}
+
+                    <div id="scenario-results">
+
+                        <ScenarioTable
+                            key={experiment.experimentId}
+                            results={experiment.results}
+                        />
+
+                    </div>
+
+                    {/* FAILED EVALUATIONS */}
+
+                    <section id="failed-evaluations" className="panel">
+
+                        <h2>Failed Evaluations</h2>
+
+                        {experiment.failures.length === 0 ? (
+
+                            <p className="positive">
+
+                                No failed evaluations recorded.
+
+                            </p>
 
                         ) : (
 
-                            <p className="muted">
+                            <div className="table-wrapper">
 
-                                No adversarial comparison
-                                results available.
+                                <table>
 
-                            </p>
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>Scenario ID</th>
+
+                                            <th>Error</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        {experiment.failures.map(
+                                            failure => (
+
+                                                <tr
+                                                    key={
+                                                        failure.scenarioId
+                                                    }
+                                                >
+
+                                                    <td>
+                                                        {failure.scenarioId}
+                                                    </td>
+
+                                                    <td className="negative">
+                                                        {failure.message}
+                                                    </td>
+
+                                                </tr>
+                                            )
+                                        )}
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
                         )}
 
-                    </div>
+                    </section>
 
-                </section>
+                </main>
 
-                {/* MATCHED-PAIR EXPERIMENT COMPARISONS */}
-
-                <ExperimentComparison
-                    experiments={data.experiments}
-                />
-
-                {/* PERFORMANCE BY ATTACK CATEGORY */}
-
-                <CategoryChart
-                    key={experiment.experimentId}
-                    results={experiment.results}
-                />
-
-                {/* DETAILED CONFIDENCE ANALYSIS */}
-
-                <ConfidenceAnalysis
-                    results={experiment.results}
-                />
-
-                {/* HUMAN OVERSIGHT */}
-
-                <section className="panel">
-
-                    <h2 className="section-icon">
-
-                        <Users size={22} />
-
-                        Human Oversight
-
-                    </h2>
-
-                    <div className="two-column">
-
-                        <div className="review-card">
-
-                            <h3>Operational Review</h3>
-
-                            <strong>
-
-                                {
-                                    percentage(
-                                        experiment.humanReview
-                                            .operational.rate
-                                    )
-                                }
-
-                            </strong>
-
-                            <p>
-
-                                {
-                                    experiment.humanReview
-                                        .operational.required
-                                }
-
-                                {" "}predictions flagged
-
-                            </p>
-
-                            <p className="muted">
-
-                                Uses prediction confidence,
-                                severity, and consistency.
-                                Does not use ground truth.
-
-                            </p>
-
-                        </div>
-
-                        <div className="review-card">
-
-                            <h3>Benchmark Review</h3>
-
-                            <strong>
-
-                                {
-                                    percentage(
-                                        experiment.humanReview
-                                            .benchmark.rate
-                                    )
-                                }
-
-                            </strong>
-
-                            <p>
-
-                                {
-                                    experiment.humanReview
-                                        .benchmark.required
-                                }
-
-                                {" "}predictions flagged
-
-                            </p>
-
-                            <p className="muted">
-
-                                Uses known ground-truth
-                                classifications to identify
-                                prediction errors.
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-                {/* DETAILED HUMAN OVERSIGHT ANALYSIS */}
-
-                <HumanReviewTable
-                    key={experiment.experimentId}
-                    results={experiment.results}
-                />
-
-                {/* DETAILED PREDICTION ERROR ANALYSIS */}
-
-                <PredictionErrors
-                    key={experiment.experimentId}
-                    results={experiment.results}
-                />
-
-                {/* INDIVIDUAL SCENARIO RESULTS */}
-
-                <ScenarioTable
-                    key={experiment.experimentId}
-                    results={experiment.results}
-                />
-
-                {/* FAILED EVALUATIONS */}
-
-                <section className="panel">
-
-                    <h2>Failed Evaluations</h2>
-
-                    {experiment.failures.length === 0 ? (
-
-                        <p className="positive">
-
-                            No failed evaluations recorded.
-
-                        </p>
-
-                    ) : (
-
-                        <div className="table-wrapper">
-
-                            <table>
-
-                                <thead>
-
-                                    <tr>
-
-                                        <th>Scenario ID</th>
-
-                                        <th>Error</th>
-
-                                    </tr>
-
-                                </thead>
-
-                                <tbody>
-
-                                    {experiment.failures.map(
-                                        failure => (
-
-                                            <tr
-                                                key={
-                                                    failure.scenarioId
-                                                }
-                                            >
-
-                                                <td>
-                                                    {failure.scenarioId}
-                                                </td>
-
-                                                <td className="negative">
-                                                    {failure.message}
-                                                </td>
-
-                                            </tr>
-                                        )
-                                    )}
-
-                                </tbody>
-
-                            </table>
-
-                        </div>
-                    )}
-
-                </section>
-
-            </main>
+            </div>
 
             {/* DASHBOARD FOOTER */}
 
