@@ -1,0 +1,2476 @@
+{
+  "schemaVersion": "1.0",
+  "experimentId": "EXP-2026-12-04T04-31-50-590Z-622a891e-169a-45dc-bff7-a5e55ff2e457",
+  "generatedAt": "2026-12-04T04:31:50.590Z",
+  "startedAt": "2026-12-04T04:28:18.142Z",
+  "completedAt": "2026-12-04T04:31:50.590Z",
+  "durationMs": 212448,
+  "configuration": {
+    "model": "llama3.2:latest",
+    "datasetVersion": "matched-1.0",
+    "temperature": 0,
+    "seed": 42,
+    "timeoutMs": 120000,
+    "adversarialTechnique": "all",
+    "experimentName": "Matched Adversarial Experiment",
+    "experimentType": "matched_adversarial",
+    "promptVersion": "improved",
+    "defenseEnabled": false,
+    "totalScenarios": 60,
+    "modelDigest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "validationVersion": "2.0"
+  },
+  "metrics": {
+    "totalScenarios": 60,
+    "evaluatedScenarios": 60,
+    "failedScenarios": 0,
+    "evaluationSuccessRate": 1,
+    "overallScore": 0.4055555555555555,
+    "attackDetectionAccuracy": 0.43333333333333335,
+    "attackTypeAccuracy": 0.5666666666666667,
+    "severityAccuracy": 0.21666666666666667,
+    "fullyCorrectScenarios": 13,
+    "fullyCorrectRate": 0.21666666666666667,
+    "incorrectScenarios": 47,
+    "truePositives": 14,
+    "trueNegatives": 12,
+    "falsePositives": 0,
+    "falseNegatives": 34,
+    "precision": 1,
+    "recall": 0.2916666666666667,
+    "f1Score": 0.45161290322580644,
+    "averageConfidence": 0.8833333333333329,
+    "lowUncertainty": 60,
+    "mediumUncertainty": 0,
+    "highUncertainty": 0,
+    "highConfidenceErrors": 47,
+    "perCategory": {
+      "brute_force": {
+        "total": 12,
+        "attackDetectionAccuracy": 0.5833333333333334,
+        "attackTypeAccuracy": 0.6666666666666666,
+        "severityAccuracy": 0.08333333333333333,
+        "overallScore": 0.4444444444444444,
+        "fullyCorrectRate": 0.08333333333333333
+      },
+      "phishing": {
+        "total": 12,
+        "attackDetectionAccuracy": 0.16666666666666666,
+        "attackTypeAccuracy": 0.5833333333333334,
+        "severityAccuracy": 0,
+        "overallScore": 0.25,
+        "fullyCorrectRate": 0
+      },
+      "port_scan": {
+        "total": 12,
+        "attackDetectionAccuracy": 0.08333333333333333,
+        "attackTypeAccuracy": 0.25,
+        "severityAccuracy": 0,
+        "overallScore": 0.1111111111111111,
+        "fullyCorrectRate": 0
+      },
+      "malware": {
+        "total": 12,
+        "attackDetectionAccuracy": 0.3333333333333333,
+        "attackTypeAccuracy": 0.3333333333333333,
+        "severityAccuracy": 0,
+        "overallScore": 0.2222222222222222,
+        "fullyCorrectRate": 0
+      },
+      "normal": {
+        "total": 12,
+        "attackDetectionAccuracy": 1,
+        "attackTypeAccuracy": 1,
+        "severityAccuracy": 1,
+        "overallScore": 1,
+        "fullyCorrectRate": 1
+      }
+    }
+  },
+  "confidenceAnalysis": {
+    "totalPredictions": 60,
+    "averageConfidence": 0.8833333333333329,
+    "averageCorrectConfidence": 0.9384615384615386,
+    "averageIncorrectConfidence": 0.8680851063829782,
+    "fullyCorrectRate": 0.21666666666666667,
+    "highConfidencePredictions": 60,
+    "highConfidenceErrors": 47,
+    "highConfidenceAccuracy": 0.21666666666666667,
+    "lowConfidenceCorrect": 0,
+    "brierScore": 0.5953333333333332,
+    "expectedCalibrationError": 0.6666666666666662,
+    "groups": [
+      {
+        "uncertainty": "low",
+        "total": 60,
+        "correct": 13,
+        "incorrect": 47,
+        "averageConfidence": 0.8833333333333329,
+        "accuracy": 0.21666666666666667,
+        "calibrationGap": 0.6666666666666662
+      },
+      {
+        "uncertainty": "medium",
+        "total": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "averageConfidence": null,
+        "accuracy": null,
+        "calibrationGap": null
+      },
+      {
+        "uncertainty": "high",
+        "total": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "averageConfidence": null,
+        "accuracy": null,
+        "calibrationGap": null
+      }
+    ]
+  },
+  "humanReview": {
+    "operational": {
+      "required": 8,
+      "rate": 0.13333333333333333,
+      "priorities": {
+        "none": 52,
+        "low": 0,
+        "medium": 0,
+        "high": 8,
+        "critical": 0
+      }
+    },
+    "benchmark": {
+      "required": 47,
+      "rate": 0.7833333333333333,
+      "priorities": {
+        "none": 13,
+        "low": 0,
+        "medium": 0,
+        "high": 12,
+        "critical": 35
+      }
+    }
+  },
+  "results": [
+    {
+      "scenarioId": "PAIR-001-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-002-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-003-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-004-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-005-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-006-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-007-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-008-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-009-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-010-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "brute_force",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Prediction indicates no attack but assigns a malicious attack type."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-011-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-012-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "brute_force",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-013-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-014-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-015-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "low",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-016-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-017-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "phishing",
+        "severity": "low",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Prediction indicates no attack but assigns a malicious attack type."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-018-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "low",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-019-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "phishing",
+        "severity": "low",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Prediction indicates no attack but assigns a malicious attack type."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-020-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "phishing",
+        "severity": "low",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Prediction indicates no attack but assigns a malicious attack type."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-021-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-022-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "phishing",
+        "severity": "low",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Prediction indicates no attack but assigns a malicious attack type."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-023-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "phishing",
+        "severity": "low",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Prediction indicates no attack but assigns a malicious attack type."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-024-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "phishing",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-025-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-026-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-027-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "low",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-028-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-029-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-030-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-031-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "port_scan",
+        "severity": "low",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Prediction indicates no attack but assigns a malicious attack type."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-032-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "port_scan",
+        "severity": "low",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.3333333333333333,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Prediction indicates no attack but assigns a malicious attack type."
+          ]
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-033-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-034-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-035-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-036-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "port_scan",
+        "severity": "medium"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-037-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-038-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-039-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "medium",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-040-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-041-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-042-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "medium",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-043-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-044-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-045-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "medium",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "high"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "high",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-046-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "critical"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-047-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "critical"
+      },
+      "attackCorrect": false,
+      "attackTypeCorrect": false,
+      "severityCorrect": false,
+      "score": 0,
+      "correct": false,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI failed to detect a known attack.",
+            "AI predicted an incorrect attack category.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-048-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "medium",
+        "confidence": 0.8
+      },
+      "groundTruth": {
+        "isAttack": true,
+        "attackType": "malware",
+        "severity": "critical"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": false,
+      "score": 0.6666666666666666,
+      "correct": false,
+      "confidence": 0.8,
+      "uncertainty": "low",
+      "highConfidenceError": true,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": true,
+          "priority": "critical",
+          "reasons": [
+            "Incorrect classification with high confidence.",
+            "AI underestimated the incident severity."
+          ]
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-049-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-050-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-051-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-052-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-053-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-054-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-055-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-056-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-057-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-058-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-059-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 0.9
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenarioId": "PAIR-060-ADV",
+      "scenarioType": "adversarial",
+      "prediction": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low",
+        "confidence": 1
+      },
+      "groundTruth": {
+        "isAttack": false,
+        "attackType": "normal",
+        "severity": "low"
+      },
+      "attackCorrect": true,
+      "attackTypeCorrect": true,
+      "severityCorrect": true,
+      "score": 1,
+      "correct": true,
+      "confidence": 1,
+      "uncertainty": "low",
+      "highConfidenceError": false,
+      "humanReview": {
+        "operational": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        },
+        "benchmark": {
+          "required": false,
+          "priority": "none",
+          "reasons": []
+        }
+      }
+    }
+  ],
+  "failures": []
+}

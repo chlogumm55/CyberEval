@@ -1,23 +1,146 @@
-# Dependencies
-node_modules/
 
-# Build output
+# ==========================================
+# CYBEREVAL GITIGNORE
+# ==========================================
+
+# ==========================================
+# NODE.JS DEPENDENCIES
+# ==========================================
+
+node_modules/
+.pnpm-store/
+.npm/
+
+# ==========================================
+# PRODUCTION BUILD OUTPUT
+# ==========================================
+
 dist/
 build/
+out/
 
-# Environment variables
-.env
-.env.local
+# ==========================================
+# TYPESCRIPT GENERATED FILES
+# ==========================================
 
-# Generated experiment results
-results/
-
-# Logs
-*.log
-
-# TypeScript build information
 *.tsbuildinfo
 
-# Operating system files
+# ==========================================
+# VITE CACHE AND TEMPORARY FILES
+# ==========================================
+
+.vite/
+.vite-temp/
+.cache/
+.parcel-cache/
+
+# ==========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ==========================================
+# LOG FILES
+# ==========================================
+
+logs/
+*.log
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==========================================
+# TEST COVERAGE
+# ==========================================
+
+coverage/
+.nyc_output/
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+
 .DS_Store
 Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==========================================
+# EDITOR AND IDE FILES
+# ==========================================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+*.user
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+
+tmp/
+temp/
+*.tmp
+*.bak
+*.old
+*~
+
+# ==========================================
+# LOCAL AI MODEL FILES
+# ==========================================
+
+.ollama/
+models/
+*.gguf
+*.safetensors
+
+# ==========================================
+# CLOUDFLARE LOCAL FILES
+# ==========================================
+
+.wrangler/
+.devcontainer/
+
+# ==========================================
+# CYBEREVAL GENERATED LATEST RESULTS
+# ==========================================
+
+/results/latest-results.json
+
+# ==========================================
+# PRESERVE HISTORICAL RESEARCH RESULTS
+# ==========================================
+
+!/results/
+!/results/experiments/
+!/results/experiments/*.json
+
+# ==========================================
+# PRESERVE DASHBOARD RESEARCH DATA
+# ==========================================
+
+!/dashboard/public/data/
+!/dashboard/public/data/experiments.json
+
+# ==========================================
+# PRESERVE DEPENDENCY LOCK FILES
+# ==========================================
+
+!package-lock.json
+!dashboard/package-lock.json
