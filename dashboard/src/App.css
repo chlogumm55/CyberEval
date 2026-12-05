@@ -1491,3 +1491,214 @@ tbody tr:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   PREDICTION ERROR SUMMARY
+========================================= */
+
+.prediction-error-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.prediction-error-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  background: #0b1120;
+  border: 1px solid #263448;
+  border-radius: 8px;
+}
+
+.prediction-error-card span {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.prediction-error-card strong {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   ERROR ANALYSIS PANELS
+========================================= */
+
+.error-analysis-grid {
+  margin: 24px 0;
+}
+
+.error-subpanel {
+  min-width: 0;
+  padding: 22px;
+  background: #0b1120;
+  border: 1px solid #263448;
+  border-radius: 8px;
+}
+
+.error-subpanel h3 {
+  margin: 0 0 16px;
+  color: #f1f5f9;
+  font-size: 17px;
+}
+
+.error-subpanel p:last-child {
+  margin: 18px 0 0;
+}
+
+/* =========================================
+   BINARY CONFUSION MATRIX
+========================================= */
+
+.binary-matrix {
+  min-width: 440px;
+  border-collapse: separate;
+  border-spacing: 5px;
+}
+
+.binary-matrix th {
+  padding: 14px 10px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.binary-matrix td {
+  padding: 24px 12px;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.binary-matrix td strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.binary-matrix td span {
+  display: block;
+  font-size: 12px;
+}
+
+/* =========================================
+   CONFUSION MATRIX COLORS
+========================================= */
+
+.matrix-correct {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+}
+
+.matrix-error {
+  background: rgba(248, 113, 113, 0.12);
+  color: #f87171;
+}
+
+.matrix-empty {
+  background: #0b1120;
+  color: #64748b;
+}
+
+/* =========================================
+   ATTACK-TYPE CONFUSION MATRIX
+========================================= */
+
+.classification-matrix {
+  min-width: 780px;
+  border-collapse: separate;
+  border-spacing: 5px;
+}
+
+.classification-matrix th {
+  padding: 14px;
+  font-size: 12px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.classification-matrix th:first-child {
+  text-align: left;
+}
+
+.classification-matrix td {
+  padding: 18px;
+  text-align: center;
+  border-radius: 5px;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   INDIVIDUAL ERROR RECORDS
+========================================= */
+
+.prediction-error-table {
+  min-width: 1200px;
+}
+
+.prediction-error-table th {
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.prediction-error-table td {
+  vertical-align: top;
+  font-size: 13px;
+}
+
+.error-reason-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 250px;
+  max-width: 400px;
+}
+
+.error-reason-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.18);
+  color: #f87171;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIVE ERROR ANALYSIS
+========================================= */
+
+@media (max-width: 1100px) {
+  .prediction-error-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .error-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .prediction-error-card,
+  .error-subpanel {
+    padding: 16px;
+  }
+
+  .prediction-error-card strong {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 400px) {
+  .prediction-error-summary {
+    grid-template-columns: 1fr;
+  }
+}

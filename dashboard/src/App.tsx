@@ -35,6 +35,7 @@ import CategoryChart from "./components/CategoryChart";
 import ConfidenceAnalysis from "./components/ConfidenceAnalysis";
 import HumanReviewTable from "./components/HumanReviewTable";
 import ExperimentComparison from "./components/ExperimentComparison";
+import PredictionErrors from "./components/PredictionErrors";
 
 import "./App.css";
 
@@ -1105,6 +1106,13 @@ function App() {
                 {/* DETAILED HUMAN OVERSIGHT ANALYSIS */}
 
                 <HumanReviewTable
+                    key={experiment.experimentId}
+                    results={experiment.results}
+                />
+
+                {/* DETAILED PREDICTION ERROR ANALYSIS */}
+
+                <PredictionErrors
                     key={experiment.experimentId}
                     results={experiment.results}
                 />
