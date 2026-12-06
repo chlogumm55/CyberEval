@@ -1,7 +1,7 @@
 // ==========================================
 // SECURITY CLASSIFICATION TYPES
 // ==========================================
-
+// results page
 export type AttackType =
     | "brute_force"
     | "phishing"
