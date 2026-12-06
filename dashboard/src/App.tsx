@@ -37,6 +37,7 @@ import HumanReviewTable from "./components/HumanReviewTable";
 import ExperimentComparison from "./components/ExperimentComparison";
 import PredictionErrors from "./components/PredictionErrors";
 import DashboardNavigation from "./components/DashboardNavigation";
+import AboutPage from "./components/AboutPage";
 
 import "./App.css";
 
@@ -90,6 +91,9 @@ function App() {
 
     const [error, setError] =
         useState<string | null>(null);
+
+    const [showAbout, setShowAbout] =
+        useState(false);
 
     // ======================================
     // LOAD EXPERIMENT DATA
@@ -442,13 +446,37 @@ function App() {
 
                 </div>
 
-                <span className="status-badge">
-                    Research Dashboard
-                </span>
+                <div className="header-actions">
+
+                    <button
+                        className={`header-nav-button ${showAbout ? "active" : ""}`}
+                        onClick={() => setShowAbout(true)}
+                        aria-current={showAbout ? "page" : undefined}
+                    >
+                        About
+                    </button>
+
+                    <button
+                        className={`header-nav-button ${!showAbout ? "active" : ""}`}
+                        onClick={() => setShowAbout(false)}
+                        aria-current={!showAbout ? "page" : undefined}
+                    >
+                        Research Dashboard
+                    </button>
+
+                </div>
 
             </header>
 
-            <div className="dashboard-layout">
+            {showAbout ? (
+
+                <AboutPage
+                    onBack={() => setShowAbout(false)}
+                />
+
+            ) : (
+
+                <div className="dashboard-layout">
 
                 <DashboardNavigation
                     totalExperiments={data.totalExperiments}
@@ -1214,7 +1242,9 @@ function App() {
 
                 </main>
 
-            </div>
+                </div>
+
+            )}
 
             {/* DASHBOARD FOOTER */}
 

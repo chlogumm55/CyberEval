@@ -1,0 +1,498 @@
+/* =========================================
+   CYBEREVAL ABOUT PAGE
+========================================= */
+
+.about-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 38px 30px 50px;
+  color: #e2e8f0;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 42px;
+  margin-bottom: 42px;
+  background: linear-gradient(135deg, #111b2c 0%, #172c43 100%);
+  border: 1px solid #263448;
+  border-radius: 14px;
+}
+
+.about-hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  top: -130px;
+  right: -80px;
+  border: 1px solid rgba(96, 165, 250, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.about-hero-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 24px;
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 14px;
+}
+
+.about-eyebrow {
+  margin-bottom: 12px;
+  color: #60a5fa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.about-hero h1 {
+  margin: 0 0 12px;
+  color: #f1f5f9;
+  font-size: clamp(32px, 5vw, 44px);
+  letter-spacing: -1.5px;
+}
+
+.about-subtitle {
+  max-width: 760px;
+  margin-bottom: 24px;
+  color: #93c5fd;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.about-intro {
+  max-width: 900px;
+  margin-bottom: 28px;
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 11px 18px;
+  color: #93c5fd;
+  background: #172c43;
+  border: 1px solid #334e6d;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.about-back-button:hover {
+  background: #223b58;
+  border-color: #60a5fa;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
+
+.about-section {
+  margin-bottom: 42px;
+}
+
+.about-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.about-section-heading > svg {
+  flex-shrink: 0;
+  color: #60a5fa;
+}
+
+.about-section-heading h2 {
+  margin: 0 0 5px;
+  color: #f1f5f9;
+  font-size: 21px;
+}
+
+.about-section-heading p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   RESEARCH OBJECTIVES
+========================================= */
+
+.about-objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-card {
+  min-width: 0;
+  padding: 23px;
+  background: #111b2c;
+  border: 1px solid #263448;
+  border-radius: 10px;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.about-card:hover {
+  border-color: #60a5fa;
+  transform: translateY(-2px);
+}
+
+.about-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.1);
+  border-radius: 9px;
+}
+
+.about-card h3 {
+  margin: 0 0 10px;
+  color: #f1f5f9;
+  font-size: 16px;
+}
+
+.about-card p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   EXPERIMENTAL METHODOLOGY
+========================================= */
+
+.about-methodology {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-method-card {
+  position: relative;
+  min-width: 0;
+  padding: 25px;
+  background: #111b2c;
+  border: 1px solid #263448;
+  border-radius: 10px;
+}
+
+.about-step-number {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #60a5fa;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.about-method-card h3 {
+  margin: 0 0 11px;
+  color: #f1f5f9;
+  font-size: 17px;
+}
+
+.about-method-card p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.about-method-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 20px;
+  background: rgba(96, 165, 250, 0.08);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 9px;
+}
+
+.about-method-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #60a5fa;
+}
+
+.about-method-note p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   DASHBOARD USER GUIDE
+========================================= */
+
+.about-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.about-guide-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  padding: 21px;
+  background: #111b2c;
+  border: 1px solid #263448;
+  border-radius: 9px;
+}
+
+.about-guide-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.1);
+  border-radius: 8px;
+}
+
+.about-guide-item h3 {
+  margin: 1px 0 8px;
+  color: #f1f5f9;
+  font-size: 15px;
+}
+
+.about-guide-item p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   METRIC DEFINITIONS
+========================================= */
+
+.about-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.about-metric-item {
+  padding: 19px 21px;
+  background: #111b2c;
+  border: 1px solid #263448;
+  border-radius: 8px;
+}
+
+.about-metric-item h3 {
+  margin: 0 0 8px;
+  color: #93c5fd;
+  font-size: 14px;
+}
+
+.about-metric-item p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   RESEARCH LIMITATIONS
+========================================= */
+
+.about-limitations {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 8px 22px;
+  background: #111b2c;
+  border: 1px solid #263448;
+  border-radius: 10px;
+}
+
+.about-limitations > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 16px 0;
+  border-bottom: 1px solid #263448;
+}
+
+.about-limitations > div:last-child {
+  border-bottom: none;
+}
+
+.about-limitations svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #60a5fa;
+}
+
+.about-limitations p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.about-limitations strong {
+  color: #e2e8f0;
+}
+
+/* =========================================
+   BOTTOM CALL TO ACTION
+========================================= */
+
+.about-bottom-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 25px;
+  text-align: center;
+  background: linear-gradient(135deg, #111b2c, #172c43);
+  border: 1px solid #263448;
+  border-radius: 12px;
+}
+
+.about-cta-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 18px;
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.1);
+  border-radius: 12px;
+}
+
+.about-bottom-cta h2 {
+  margin: 0 0 12px;
+  color: #f1f5f9;
+  font-size: 23px;
+}
+
+.about-bottom-cta p {
+  max-width: 650px;
+  margin: 0 0 22px;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .about-objectives-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .about-page {
+    padding: 20px 16px 35px;
+  }
+
+  .about-hero {
+    padding: 26px 21px;
+    margin-bottom: 32px;
+  }
+
+  .about-hero h1 {
+    font-size: 33px;
+  }
+
+  .about-subtitle {
+    font-size: 16px;
+  }
+
+  .about-intro {
+    font-size: 14px;
+  }
+
+  .about-section {
+    margin-bottom: 32px;
+  }
+
+  .about-section-heading h2 {
+    font-size: 18px;
+  }
+
+  .about-objectives-grid,
+  .about-methodology,
+  .about-guide,
+  .about-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-card,
+  .about-method-card {
+    padding: 19px;
+  }
+
+  .about-guide-item {
+    padding: 17px;
+  }
+
+  .about-bottom-cta {
+    padding: 30px 20px;
+  }
+
+  .about-bottom-cta h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .about-back-button {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 12px;
+  }
+
+  .about-guide-item {
+    gap: 11px;
+  }
+
+  .about-guide-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
